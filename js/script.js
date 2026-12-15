@@ -1,14 +1,21 @@
+// Quem pede menos movimento no sistema operacional recebe animações mais calmas
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Função que inicia o efeito de digitação
 function iniEfDig() {
     const titleElement = document.getElementById("typing-title");
     const text = "Gustavo Miranda"; // Texto a ser "digitado"
     let index = 0;
 
+    // O nome já está no HTML: sem JavaScript, ou com menos movimento, ele fica como está
+    if (reduceMotion) return;
+    titleElement.textContent = "\u00a0"; // Espaço que segura a altura da linha
+
     // Função interna que executa o efeito de digitação
     function typeEffect() {
         if (index < text.length) {
-            titleElement.textContent += text.charAt(index); // Adiciona a próxima letra
             index++;
+            titleElement.textContent = text.slice(0, index); // Mostra mais uma letra
             setTimeout(typeEffect, 125); // Controla a velocidade da digitação (em milissegundos)
         }
     }
@@ -42,7 +49,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
         const href = this.getAttribute('href');
         if (href === '#') {
             event.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
             return;
         }
         const target = document.querySelector(href);
@@ -54,7 +61,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
         window.scrollTo({
             top: offsetPosition,
-            behavior: "smooth"
+            behavior: reduceMotion ? "auto" : "smooth"
         });
 
         // Fecha o menu no celular depois de clicar
@@ -88,11 +95,28 @@ if (contactForm) {
 const canvas = document.getElementById("canvas1");
 const ctx = canvas.getContext('2d');
 
+// Tamanho em pixels da página. O canvas em si é maior em telas de alta
+// densidade (celular, retina), para o desenho não ficar borrado.
+let width = 0;
+let height = 0;
+
 function resizeCanvas() {
-    canvas.width = canvas.clientWidth;
-    canvas.height = canvas.clientHeight;
+    const density = Math.min(window.devicePixelRatio || 1, 2);
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = Math.round(width * density);
+    canvas.height = Math.round(height * density);
+    ctx.setTransform(density, 0, 0, density, 0, 0);
 }
 resizeCanvas();
+
+// As linhas comparam todos os pares: o limite evita travar em telas enormes
+const MAX_PARTICLES = 200;
+// Com menos movimento, as partículas flutuam devagar (mas ainda fogem do mouse)
+const SPEED = reduceMotion ? 0.15 : 1;
+
+const PARTICLE_COLOR = '#5b9bd5';
+const LINE_RGB = '91, 155, 213';
 
 let particlesArrey;
 
@@ -100,7 +124,7 @@ let particlesArrey;
 let mouse = {
     x: null,
     y: null,
-    radius: (canvas.height/80) * (canvas.width/80)
+    radius: (height/80) * (width/80)
 }
 
 window.addEventListener('mousemove',
@@ -131,10 +155,10 @@ class Particle {
     }
     //checa a posição da particula e do mouse
     update() {
-        if (this.x > canvas.width || this.x < 0) {
+        if (this.x > width || this.x < 0) {
             this.directionX = -this.directionX;
         }
-        if (this.y > canvas.height || this.y < 0) {
+        if (this.y > height || this.y < 0) {
             this.directionY = -this.directionY;
         }
 
@@ -159,14 +183,14 @@ class Particle {
 
 function init() {
     particlesArrey = [];
-    let numberOfParticles = (canvas.height * canvas.width) / 9000;
+    let numberOfParticles = Math.min((height * width) / 9000, MAX_PARTICLES);
     for (let i = 0; i < numberOfParticles; i++) {
         let size = (Math.random() * 5) + 1;
-        let x = (Math.random() * ((canvas.width - size * 2) - (size * 2)) + size *2);
-        let y = (Math.random() * ((canvas.height - size * 2) - (size * 2)) + size *2);
-        let directionX = (Math.random() * 5) - 2.5;
-        let directionY = (Math.random() * 5) - 2.5;
-        let color = '#003667';
+        let x = (Math.random() * ((width - size * 2) - (size * 2)) + size *2);
+        let y = (Math.random() * ((height - size * 2) - (size * 2)) + size *2);
+        let directionX = ((Math.random() * 5) - 2.5) * SPEED;
+        let directionY = ((Math.random() * 5) - 2.5) * SPEED;
+        let color = PARTICLE_COLOR;
 
         particlesArrey.push(new Particle(x, y, directionX, directionY, size, color));
     }
@@ -174,7 +198,7 @@ function init() {
 
 function connect() {
     // Acima de 20000 a opacidade ficaria negativa (linha invisível), então nem desenha
-    const maxDistance = Math.min((canvas.width/7) * (canvas.height/7), 20000);
+    const maxDistance = Math.min((width/7) * (height/7), 20000);
     ctx.lineWidth = 1;
     for (let a = 0; a < particlesArrey.length; a++) {
         for (let b = a + 1; b < particlesArrey.length; b++) {
@@ -183,7 +207,7 @@ function connect() {
             let distance = dx * dx + dy * dy;
             if (distance < maxDistance) {
                 let opacityValue = 1 - (distance/20000);
-                ctx.strokeStyle = 'rgba(0, 54, 103,' + opacityValue + ')';
+                ctx.strokeStyle = `rgba(${LINE_RGB}, ${opacityValue * 0.6})`;
                 ctx.beginPath();
                 ctx.moveTo(particlesArrey[a].x, particlesArrey[a].y);
                 ctx.lineTo(particlesArrey[b].x, particlesArrey[b].y);
@@ -203,7 +227,7 @@ function animate() {
         return;
     }
     animationId = requestAnimationFrame(animate);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, width, height);
     for (let i = 0; i < particlesArrey.length; i++) {
         particlesArrey[i].update();
     }
@@ -217,16 +241,16 @@ if ('IntersectionObserver' in window) {
     }).observe(canvas);
 }
 
-let lastWidth = canvas.clientWidth;
+let lastWidth = width;
 window.addEventListener('resize',
     function(){
-        const oldHeight = canvas.height;
+        const oldHeight = height;
         resizeCanvas();
-        mouse.radius = (canvas.height/80) * (canvas.width/80);
+        mouse.radius = (height/80) * (width/80);
         // No celular a barra de endereço muda só a altura ao rolar:
         // nesse caso não recria as partículas (evitava o "pulo" da animação)
-        if (canvas.width !== lastWidth || Math.abs(canvas.height - oldHeight) > 150) {
-            lastWidth = canvas.width;
+        if (width !== lastWidth || Math.abs(height - oldHeight) > 150) {
+            lastWidth = width;
             init();
         }
     }
