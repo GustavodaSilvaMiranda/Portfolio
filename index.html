@@ -42,9 +42,14 @@
     <canvas id="canvas1" aria-hidden="true"></canvas>
 
     <nav class="nav container" aria-label="Principal">
-      <ul>
+      <!-- O botão só aparece em telas estreitas (ver "MENU" em js/script.js) -->
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+      <ul id="menu">
         <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#experiencia">Experiência</a></li>
         <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#laboratorio">Laboratório</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
@@ -56,6 +61,8 @@
       <p class="hero-text">Uma demonstração dos meus projetos e habilidades.</p>
       <a class="btn" href="#sobre">Saiba mais</a>
     </div>
+
+    <button type="button" class="terminal-button" aria-label="Abrir terminal" title="Terminal" hidden>&gt;_</button>
   </header>
 
   <main>
@@ -64,24 +71,233 @@
       <p class="section-text">Sou um desenvolvedor apaixonado por tecnologia e inovação, sempre em busca de novos conhecimentos e desafios.</p>
     </section>
 
+    <!-- A CONFIRMAR: deixar só as tecnologias que uso de verdade e apagar a etiqueta.
+         A constelação (js/constelacao.js) é montada a partir desta lista:
+           data-position  lugar no desenho, em % (esquerda e topo)
+           data-links     com o que se conecta; basta escrever em um dos dois lados
+           data-summary   texto do painel
+         Os projetos relacionados são os cards que têm a mesma tecnologia. -->
+    <section id="habilidades" class="section container animate-on-scroll">
+      <h2>Habilidades</h2>
+      <div>
+        <p class="tag">A confirmar</p>
+        <div class="skills">
+          <div class="skill-group">
+            <h3>Frontend</h3>
+            <ul class="stack">
+              <li data-position="8 16" data-links="CSS, JavaScript"
+                  data-summary="Texto de exemplo: onde e como uso HTML.">HTML</li>
+              <li data-position="8 54" data-links="JavaScript, Tailwind"
+                  data-summary="Texto de exemplo: onde e como uso CSS.">CSS</li>
+              <li data-position="30 32" data-links="Vue, HighLevel, Claude Code"
+                  data-summary="Texto de exemplo: onde e como uso JavaScript.">JavaScript</li>
+              <li data-position="46 10" data-links="Laravel"
+                  data-summary="Texto de exemplo: onde e como uso Vue.">Vue</li>
+              <li data-position="20 70"
+                  data-summary="Texto de exemplo: onde e como uso Tailwind.">Tailwind</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Backend</h3>
+            <ul class="stack">
+              <li data-position="62 28" data-links="Laravel, MySQL, HighLevel, IDX Broker, Claude Code"
+                  data-summary="Texto de exemplo: onde e como uso PHP.">PHP</li>
+              <li data-position="66 56" data-links="MySQL"
+                  data-summary="Texto de exemplo: onde e como uso Laravel.">Laravel</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Banco de dados</h3>
+            <ul class="stack">
+              <li data-position="86 70"
+                  data-summary="Texto de exemplo: onde e como uso MySQL.">MySQL</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Ferramentas</h3>
+            <ul class="stack">
+              <li data-position="48 84" data-links="GitHub, Bitbucket, Claude Code"
+                  data-summary="Texto de exemplo: onde e como uso Git.">Git</li>
+              <li data-position="68 86"
+                  data-summary="Texto de exemplo: onde e como uso GitHub.">GitHub</li>
+              <li data-position="30 90"
+                  data-summary="Texto de exemplo: onde e como uso Bitbucket.">Bitbucket</li>
+              <li data-position="44 58"
+                  data-summary="Texto de exemplo: onde e como uso Claude Code.">Claude Code</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Integrações</h3>
+            <ul class="stack">
+              <li data-position="84 10" data-links="IDX Broker"
+                  data-summary="Texto de exemplo: onde e como uso HighLevel.">HighLevel</li>
+              <li data-position="88 40"
+                  data-summary="Texto de exemplo: onde e como uso IDX Broker.">IDX Broker</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DADOS FICTÍCIOS: trocar pelos reais antes de publicar -->
+    <section id="experiencia" class="section container animate-on-scroll">
+      <h2>Experiência</h2>
+      <ol class="timeline">
+        <li>
+          <p class="timeline-date">2025 – hoje</p>
+          <h3>Desenvolvedor Full Stack</h3>
+          <p class="timeline-place">Empresa fictícia A <span class="tag">Exemplo</span></p>
+          <p>Texto de exemplo: sistemas web, integrações com outras plataformas e melhorias pedidas pelos clientes.</p>
+          <details>
+            <summary>Ver mais</summary>
+            <ul>
+              <li>Exemplo: uma entrega importante e para quem ela serviu.</li>
+              <li>Exemplo: um problema difícil e como foi resolvido.</li>
+              <li>Exemplo: como usei IA no dia a dia.</li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <p class="timeline-date">2024 – 2025</p>
+          <h3>Desenvolvedor Júnior</h3>
+          <p class="timeline-place">Empresa fictícia B <span class="tag">Exemplo</span></p>
+          <p>Texto de exemplo: manutenção de sites, correção de erros e novas telas.</p>
+          <details>
+            <summary>Ver mais</summary>
+            <ul>
+              <li>Exemplo: uma tela ou função que eu criei.</li>
+              <li>Exemplo: algo que aprendi com a equipe.</li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <p class="timeline-date">2023 – 2024</p>
+          <h3>Curso de desenvolvimento web</h3>
+          <p class="timeline-place">Escola fictícia <span class="tag">Exemplo</span></p>
+          <p>Texto de exemplo: base de programação e os primeiros projetos.</p>
+          <details>
+            <summary>Ver mais</summary>
+            <ul>
+              <li>Exemplo: o que estudei.</li>
+              <li>Exemplo: o projeto final do curso.</li>
+            </ul>
+          </details>
+        </li>
+      </ol>
+    </section>
+
     <section id="projetos" class="section container animate-on-scroll">
       <h2>Projetos</h2>
-      <p class="soon">Em breve</p>
 
-      <!-- Modelo dos cards: o <template> não aparece na página nem baixa as imagens.
-           Quando houver projetos, apague o "Em breve", tire o <template> em volta
-           e repita o <article> para cada projeto. -->
-      <template>
-        <div class="projects">
-          <article class="card">
-            <img src="./assets/images/Coelho/CoelhoCabeca.jpeg" alt="Descrição da imagem" loading="lazy">
-            <div class="card-body">
-              <h3>Nome do projeto</h3>
-              <p>Descrição do projeto.</p>
+      <!-- TEXTOS DE EXEMPLO: trocar pelos projetos reais antes de publicar.
+           Cada <article> é um projeto. O conteúdo de "project-details" abre em uma
+           janela (ver js/projetos.js); sem JavaScript, ele aparece dentro do card.
+           Os links são opcionais: apague "project-links" se o projeto não tiver. -->
+      <div class="projects">
+        <article class="card project">
+          <!-- Com imagem: <img src="./assets/images/..." alt="O que a imagem mostra" width="640" height="360" loading="lazy"> -->
+          <div class="card-thumb" aria-hidden="true">Imagem do projeto</div>
+          <div class="card-body">
+            <p class="tag">Exemplo</p>
+            <h3>Projeto 1</h3>
+            <p>O problema e a solução em uma frase.</p>
+            <ul class="stack" aria-label="Tecnologias">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+            <div class="project-details">
+              <h4>Contexto</h4>
+              <p>Texto de exemplo: para quem era e qual era o problema.</p>
+              <h4>Meu papel</h4>
+              <p>Texto de exemplo: o que eu fiz, sozinho ou em equipe.</p>
+              <h4>Solução</h4>
+              <p>Texto de exemplo: como foi resolvido e as decisões importantes.</p>
+              <h4>Resultado</h4>
+              <p>Texto de exemplo: só o que der para comprovar.</p>
+              <div class="project-links">
+                <a class="btn" href="https://gustavodasilvamiranda.github.io/Portfolio/">Abrir o site</a>
+                <a class="btn btn-outline" href="https://github.com/gustavodasilvamiranda/Portfolio">Ver o código</a>
+              </div>
             </div>
-          </article>
-        </div>
-      </template>
+            <button type="button" class="btn btn-outline project-open" hidden>Ver detalhes</button>
+          </div>
+        </article>
+        <article class="card project">
+          <!-- Com imagem: <img src="./assets/images/..." alt="O que a imagem mostra" width="640" height="360" loading="lazy"> -->
+          <div class="card-thumb" aria-hidden="true">Imagem do projeto</div>
+          <div class="card-body">
+            <p class="tag">Exemplo</p>
+            <h3>Projeto 2</h3>
+            <p>O problema e a solução em uma frase.</p>
+            <ul class="stack" aria-label="Tecnologias">
+              <li>PHP</li>
+              <li>Laravel</li>
+              <li>MySQL</li>
+            </ul>
+            <div class="project-details">
+              <h4>Contexto</h4>
+              <p>Texto de exemplo: para quem era e qual era o problema.</p>
+              <h4>Meu papel</h4>
+              <p>Texto de exemplo: o que eu fiz, sozinho ou em equipe.</p>
+              <h4>Solução</h4>
+              <p>Texto de exemplo: como foi resolvido e as decisões importantes.</p>
+              <h4>Resultado</h4>
+              <p>Texto de exemplo: só o que der para comprovar.</p>
+            </div>
+            <button type="button" class="btn btn-outline project-open" hidden>Ver detalhes</button>
+          </div>
+        </article>
+        <article class="card project">
+          <!-- Com imagem: <img src="./assets/images/..." alt="O que a imagem mostra" width="640" height="360" loading="lazy"> -->
+          <div class="card-thumb" aria-hidden="true">Imagem do projeto</div>
+          <div class="card-body">
+            <p class="tag">Exemplo</p>
+            <h3>Projeto 3</h3>
+            <p>O problema e a solução em uma frase.</p>
+            <ul class="stack" aria-label="Tecnologias">
+              <li>Vue</li>
+              <li>Tailwind</li>
+            </ul>
+            <div class="project-details">
+              <h4>Contexto</h4>
+              <p>Texto de exemplo: para quem era e qual era o problema.</p>
+              <h4>Meu papel</h4>
+              <p>Texto de exemplo: o que eu fiz, sozinho ou em equipe.</p>
+              <h4>Solução</h4>
+              <p>Texto de exemplo: como foi resolvido e as decisões importantes.</p>
+              <h4>Resultado</h4>
+              <p>Texto de exemplo: só o que der para comprovar.</p>
+            </div>
+            <button type="button" class="btn btn-outline project-open" hidden>Ver detalhes</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="laboratorio" class="section container animate-on-scroll">
+      <h2>Laboratório</h2>
+      <div>
+        <p class="section-text">Experimentos feitos por diversão, separados dos projetos. Mexa à vontade.</p>
+        <ul class="lab-list">
+          <li>
+            <a href="docs/Pages/Lab/gravidade.html">Gravidade 2D</a>
+            <p>Crie planetas e mude a força que os mantém em órbita.</p>
+          </li>
+          <li>
+            <a href="docs/Pages/Lab/celulas.html">Evolução celular</a>
+            <p>Desenhe células e veja quais sobrevivem, pelas regras do Jogo da Vida.</p>
+          </li>
+          <li>
+            <a href="docs/Pages/Lab/arvore.html">Árvore fractal</a>
+            <p>Uma regra simples, repetida, vira uma árvore inteira.</p>
+          </li>
+          <li>
+            <a href="docs/Pages/Lab/som.html">Ondas sonoras</a>
+            <p>Veja e ouça a diferença entre formatos de onda.</p>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <section id="contato" class="section container animate-on-scroll">
@@ -105,6 +321,7 @@
         <div class="form-actions">
           <button type="submit" class="btn">Enviar por e-mail</button>
           <button type="button" class="btn btn-outline" id="copy-message" hidden>Copiar mensagem</button>
+          <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
         <p class="form-status" id="form-status" role="status"></p>
         <p class="form-note">A mensagem abre pronta no seu app de e-mail. Se preferir, escreva para
@@ -122,6 +339,30 @@
 
   <a href="docs/Pages/login.html" class="love-btn" title="Surpresa ❤️" aria-label="Surpresa">❤️</a>
 
+  <dialog class="project-dialog terminal" id="terminal" aria-labelledby="terminal-title">
+    <div class="dialog-header">
+      <h2 id="terminal-title">visitante@portfolio</h2>
+      <button type="button" class="dialog-close" aria-label="Fechar">×</button>
+    </div>
+    <div class="terminal-output" role="log" aria-label="Respostas do terminal"></div>
+    <form class="terminal-form">
+      <label for="terminal-input">Comando:</label>
+      <input type="text" id="terminal-input" maxlength="40" placeholder="help" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus>
+      <button type="submit" class="btn">Enviar</button>
+    </form>
+  </dialog>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+    <div class="dialog-header">
+      <h2 id="project-dialog-title"></h2>
+      <button type="button" class="dialog-close" aria-label="Fechar">×</button>
+    </div>
+    <div class="dialog-body"></div>
+  </dialog>
+
   <script src="js/script.js"></script>
+  <script src="js/projetos.js"></script>
+  <script src="js/constelacao.js"></script>
+  <script src="js/extras.js"></script>
 </body>
 </html>

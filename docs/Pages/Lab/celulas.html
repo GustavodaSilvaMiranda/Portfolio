@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jogo da Vida, um autômato celular do laboratório de Gustavo Miranda.">
+    <meta name="theme-color" content="#2b2b2b">
+    <title>Evolução celular | Gustavo Miranda</title>
+    <link rel="icon" href="../../../assets/images/Logo/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="page">
+    <header class="page-header">
+        <div class="container">
+            <a href="../../../index.html"><img src="../../../assets/images/Logo/LogoBranco.png" alt="Gustavo Miranda, página inicial"></a>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="lab-nav" aria-label="Experimentos">
+            <ul>
+                <li><a href="gravidade.html">Gravidade</a></li>
+                <li><a href="celulas.html" aria-current="page">Células</a></li>
+                <li><a href="arvore.html">Árvore</a></li>
+                <li><a href="som.html">Som</a></li>
+            </ul>
+        </nav>
+
+        <h1>Evolução celular</h1>
+        <p>
+            Cada quadrado é uma célula. Ela sobrevive com dois ou três vizinhos, e uma nova nasce onde houver exatamente três. Clique, toque ou arraste o mouse para desenhar.
+        </p>
+        <noscript><p>Este experimento precisa de JavaScript para funcionar.</p></noscript>
+
+        <div class="lab">
+            <canvas id="space" class="clickable" role="img" aria-label="Grade de células vivas que muda a cada geração"></canvas>
+            <div class="lab-controls">
+                <div>
+                    <label for="speed">Gerações por segundo <output id="speed-value" for="speed">8</output></label>
+                    <input type="range" id="speed" min="1" max="30" step="1" value="8" data-unit="">
+                </div>
+                <button type="button" class="btn" id="pause">Pausar</button>
+                <button type="button" class="btn btn-outline" id="step">Avançar uma geração</button>
+                <button type="button" class="btn btn-outline" id="random">Sortear</button>
+                <button type="button" class="btn btn-outline" id="clear">Limpar</button>
+                <p id="generation"></p>
+            </div>
+        </div>
+
+        <p>
+            É o Jogo da Vida, criado pelo matemático John Conway em 1970. As células novas são brancas e ficam mais azuis com a idade.
+            <a href="https://github.com/gustavodasilvamiranda/Portfolio/blob/main/js/lab/celulas.js">Ver o código</a>.
+        </p>
+        <a class="btn" href="../../../index.html#laboratorio">Voltar ao portfólio</a>
+    </main>
+
+    <script src="../../../js/lab/base.js"></script>
+    <script src="../../../js/lab/celulas.js"></script>
+</body>
+</html>

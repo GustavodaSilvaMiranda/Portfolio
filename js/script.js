@@ -46,6 +46,47 @@ if ('IntersectionObserver' in window) {
     sections.forEach((section) => section.classList.add('visible'));
 }
 
+// ==================== JANELAS ====================
+// Clicar fora fecha. Só vale se o clique também começou fora, para não
+// fechar quando alguém seleciona um texto e solta o mouse no fundo.
+function setupDialogClose(dialog) {
+    let pressedOutside = false;
+    dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('pointerdown', (event) => {
+        pressedOutside = event.target === dialog;
+    });
+    dialog.addEventListener('click', (event) => {
+        if (pressedOutside && event.target === dialog) dialog.close();
+    });
+}
+
+// ==================== MENU ====================
+// Em telas estreitas os links ficam atrás do botão "Menu" (ver css/style.css)
+const nav = document.querySelector('.nav');
+const menuButton = document.querySelector('.menu-button');
+if (nav && menuButton) {
+    menuButton.hidden = false;
+    nav.classList.add('collapsible');
+
+    function setMenu(open) {
+        nav.classList.toggle('open', open);
+        menuButton.setAttribute('aria-expanded', String(open));
+    }
+
+    menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+
+    // Fecha ao escolher um link, ao clicar fora e com Esc
+    document.addEventListener('click', (event) => {
+        if (event.target.closest('#menu a') || !nav.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && nav.classList.contains('open')) {
+            setMenu(false);
+            menuButton.focus();
+        }
+    });
+}
+
 // ==================== CONTATO ====================
 // O GitHub Pages não tem servidor, então o envio abre o app de e-mail do
 // visitante com a mensagem preenchida. Como não dá para saber se o app abriu,
@@ -77,6 +118,14 @@ if (contactForm) {
         return invalid.length === 0;
     }
 
+    // Pontos que percorrem uma linha. É só enfeite: roda junto com a ação, sem atrasar nada
+    const signal = contactForm.querySelector('.signal');
+    function playSignal() {
+        signal.classList.remove('playing');
+        void signal.offsetWidth; // Faz a animação recomeçar se já estava rodando
+        signal.classList.add('playing');
+    }
+
     function readMessage() {
         const name = contactForm.elements.name.value.trim();
         const subject = contactForm.elements.subject.value.trim() || 'Contato pelo portfólio';
@@ -103,6 +152,7 @@ if (contactForm) {
         window.location.href = `mailto:${CONTACT_EMAIL}`
             + '?subject=' + encodeURIComponent(subject)
             + '&body=' + encodeURIComponent(body);
+        playSignal();
     });
 
     // Só aparece onde o navegador permite copiar
@@ -115,6 +165,7 @@ if (contactForm) {
             try {
                 await navigator.clipboard.writeText(`Para: ${CONTACT_EMAIL}\nAssunto: ${subject}\n\n${body}`);
                 formStatus.textContent = 'Mensagem copiada. Agora é só colar no seu e-mail.';
+                playSignal();
             } catch {
                 formStatus.textContent = 'Não foi possível copiar. Escreva para o endereço abaixo.';
             }
@@ -145,8 +196,8 @@ resizeCanvas();
 
 // As linhas comparam todos os pares: o limite evita travar em telas enormes
 const MAX_PARTICLES = 200;
-// Com menos movimento, as partículas flutuam devagar (mas ainda fogem do mouse)
-const SPEED = reduceMotion ? 0.15 : 1;
+// As partículas flutuam devagar para todos (mas fogem do mouse). Maior = mais rápido
+const SPEED = 0.15;
 
 const PARTICLE_COLOR = '#5b9bd5';
 const LINE_RGB = '91, 155, 213';
