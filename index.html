@@ -25,109 +25,103 @@
     <!-- Fonte Lato via Google Fonts (só os pesos usados) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
 
     <title>Gustavo Miranda | Portfólio</title>
 
     <!-- Só esconde as seções para animar se houver JavaScript (ver css/style.css) -->
     <script>document.documentElement.classList.add('js');</script>
 
-    <!-- Bootstrap e CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
     <link rel="stylesheet" href="./css/style.css">
 </head>
-<body class="body">
+<body id="topo">
   <a class="skip-link" href="#sobre">Pular para o conteúdo</a>
   <canvas id="transition-canvas" aria-hidden="true"></canvas>
-  <div class="header d-flex flex-column p-0">
+
+  <header class="header">
     <canvas id="canvas1" aria-hidden="true"></canvas>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient" aria-label="Principal">
-      <div class="container d-flex flex-column p-0">
-        <a class="navbar-brand" href="#">
-            <img src="assets/images/Logo/LogoBranco.png" alt="Gustavo Miranda" class="navbar-img">
-        </a>
-        <a class="navbar-brand nav-title" id="typing-title" href="#" aria-label="Gustavo Miranda">Gustavo Miranda</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir ou fechar o menu">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
-            <li class="nav-item"><a class="nav-link" href="#projetos">Projetos</a></li>
-            <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
-          </ul>
-        </div>
-      </div>
+
+    <nav class="nav container" aria-label="Principal">
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
     </nav>
-  
-    <header class="jumbotron text-center mb-4 ">
-        <div class="container">
-          <h1 class="display-4">Bem-vindo ao Meu Portfólio</h1>
-          <p class="lead">Uma demonstração dos meus projetos e habilidades.</p>
-          <a class="btn btn-custom" href="#sobre">Saiba Mais</a>
-        </div>
-    </header>
-  </div>
-    <main>
-    <section id="sobre" class="section animate-on-scroll container mb-4">
-        <h2 class="text-center mt-5 ml-5 mr-5">Sobre Mim</h2>
-        <p class="text-center">Sou um desenvolvedor apaixonado por tecnologia e inovação, sempre em busca de novos conhecimentos e desafios.</p>
-    </section>
-    
 
-    <section id="projetos" class="section animate-on-scroll container mb-4">
-        <h2 class="text-center mb-4">Projetos</h2>
-        <p class="text-center">Em breve...</p>
-        <!-- Modelo dos cards: o <template> não aparece na página nem baixa as imagens.
-             Quando houver projetos, tire o <template> em volta e preencha um card para cada um. -->
-        <template>
-          <div class="row row-cols-1 row-cols-md-3">
-            <div class="col">
-              <div class="card">
-                <img src="./assets/images/Coelho/CoelhoCabeca.jpeg" class="card-img-top" alt="Descrição da imagem" loading="lazy">
-                <div class="card-body">
-                  <h3 class="card-title h5">Nome do projeto</h3>
-                  <p class="card-text">Descrição do projeto.</p>
-                </div>
-              </div>
+    <div class="hero container">
+      <img src="./assets/images/Logo/LogoBranco.png" alt="" class="hero-logo">
+      <h1 id="typing-title" aria-label="Gustavo Miranda">Gustavo Miranda</h1>
+      <p class="hero-welcome">Bem-vindo ao meu portfólio</p>
+      <p class="hero-text">Uma demonstração dos meus projetos e habilidades.</p>
+      <a class="btn" href="#sobre">Saiba mais</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="sobre" class="section container animate-on-scroll">
+      <h2>Sobre mim</h2>
+      <p class="section-text">Sou um desenvolvedor apaixonado por tecnologia e inovação, sempre em busca de novos conhecimentos e desafios.</p>
+    </section>
+
+    <section id="projetos" class="section container animate-on-scroll">
+      <h2>Projetos</h2>
+      <p class="soon">Em breve</p>
+
+      <!-- Modelo dos cards: o <template> não aparece na página nem baixa as imagens.
+           Quando houver projetos, apague o "Em breve", tire o <template> em volta
+           e repita o <article> para cada projeto. -->
+      <template>
+        <div class="projects">
+          <article class="card">
+            <img src="./assets/images/Coelho/CoelhoCabeca.jpeg" alt="Descrição da imagem" loading="lazy">
+            <div class="card-body">
+              <h3>Nome do projeto</h3>
+              <p>Descrição do projeto.</p>
             </div>
-          </div>
-        </template>
+          </article>
+        </div>
+      </template>
     </section>
 
-    <section id="contato" class="section animate-on-scroll container mb-4">
-        <h2 class="text-center mb-4">Contato</h2>
-        <!-- GitHub Pages não tem servidor: o envio abre o app de e-mail do visitante (ver js/script.js) -->
-        <form id="contact-form">
-          <div class="form-group">
-            <label for="name">Nome</label>
-            <input type="text" class="form-control" id="name" name="name" autocomplete="name" placeholder="Seu Nome" required>
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" class="form-control" id="email" name="email" autocomplete="email" placeholder="Seu Email" required>
-          </div>
-          <div class="form-group">
-            <label for="message">Mensagem</label>
-            <textarea class="form-control" id="message" name="message" rows="3" placeholder="Sua Mensagem" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">Enviar</button>
-          <p class="mt-3 mb-0">O envio abre o seu app de e-mail. Se ele não abrir, escreva para
-            <a href="mailto:gustavomiranda.enterprise@gmail.com">gustavomiranda.enterprise@gmail.com</a>.</p>
-        </form>
+    <section id="contato" class="section container animate-on-scroll">
+      <h2>Contato</h2>
+      <!-- GitHub Pages não tem servidor: o envio abre o app de e-mail do visitante (ver js/script.js) -->
+      <form id="contact-form" class="form">
+        <div class="field">
+          <label for="name">Seu nome</label>
+          <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
+          <p class="field-error" id="name-error" hidden>Escreva o seu nome.</p>
+        </div>
+        <div class="field">
+          <label for="subject">Assunto <span class="optional">(opcional)</span></label>
+          <input type="text" id="subject" name="subject" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="message">Mensagem</label>
+          <textarea id="message" name="message" rows="5" aria-describedby="message-error" required></textarea>
+          <p class="field-error" id="message-error" hidden>Escreva a sua mensagem.</p>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn">Enviar por e-mail</button>
+          <button type="button" class="btn btn-outline" id="copy-message" hidden>Copiar mensagem</button>
+        </div>
+        <p class="form-status" id="form-status" role="status"></p>
+        <p class="form-note">A mensagem abre pronta no seu app de e-mail. Se preferir, escreva para
+          <a href="mailto:gustavomiranda.enterprise@gmail.com">gustavomiranda.enterprise@gmail.com</a>.</p>
+      </form>
     </section>
-    </main>
+  </main>
 
-    <footer class="bg-dark text-white text-center py-3">
-        <p>©<a href="docs/Pages/Copyright.html"><span class="year"></span> <strong>Gustavo Miranda</strong></a> Todos os direitos reservados.</p>
-    </footer>
+  <footer class="footer">
+    <div class="container">
+      <a href="docs/Pages/Copyright.html">© <span class="year">2026</span>&nbsp;Gustavo Miranda. Todos os direitos reservados.</a>
+      <a href="#topo">Voltar ao topo</a>
+    </div>
+  </footer>
 
+  <a href="docs/Pages/login.html" class="love-btn" title="Surpresa ❤️" aria-label="Surpresa">❤️</a>
 
-    <a href="docs/Pages/login.html" class="love-btn" title="Surpresa ❤️" aria-label="Surpresa">❤️</a>
-
-    <!-- bootstrap.bundle já inclui o Popper v1 (compatível com Bootstrap 4) -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-LtrjvnR4Twt/qOuYxE721u19sVFLVSA4hf/rRt6PrZTmiPltdZcI7q7PXQBYTKyf" crossorigin="anonymous"></script>
-    <script src="js/script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>

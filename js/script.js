@@ -10,6 +10,7 @@ function iniEfDig() {
     // O nome já está no HTML: sem JavaScript, ou com menos movimento, ele fica como está
     if (reduceMotion) return;
     titleElement.textContent = "\u00a0"; // Espaço que segura a altura da linha
+    titleElement.classList.add("typing"); // Cursor piscando (ver css/style.css)
 
     // Função interna que executa o efeito de digitação
     function typeEffect() {
@@ -17,6 +18,8 @@ function iniEfDig() {
             index++;
             titleElement.textContent = text.slice(0, index); // Mostra mais uma letra
             setTimeout(typeEffect, 125); // Controla a velocidade da digitação (em milissegundos)
+        } else {
+            setTimeout(() => titleElement.classList.remove("typing"), 1600);
         }
     }
 
@@ -43,50 +46,80 @@ if ('IntersectionObserver' in window) {
     sections.forEach((section) => section.classList.add('visible'));
 }
 
-// Rolagem suave para todos os links internos (menu e botão "Saiba Mais")
-document.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener('click', function (event) {
-        const href = this.getAttribute('href');
-        if (href === '#') {
-            event.preventDefault();
-            window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-            return;
-        }
-        const target = document.querySelector(href);
-        if (!target) return;
-
-        event.preventDefault();
-        const offset = window.innerWidth <= 768 ? 50 : 75;
-        const offsetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
-
-        window.scrollTo({
-            top: offsetPosition,
-            behavior: reduceMotion ? "auto" : "smooth"
-        });
-
-        // Fecha o menu no celular depois de clicar
-        if (window.jQuery && this.closest('.navbar-collapse')) {
-            window.jQuery('#navbarNav').collapse('hide');
-        }
-    });
-});
-
-// Formulário de contato: o GitHub Pages não tem servidor,
-// então abre o app de e-mail do visitante com a mensagem preenchida
+// ==================== CONTATO ====================
+// O GitHub Pages não tem servidor, então o envio abre o app de e-mail do
+// visitante com a mensagem preenchida. Como não dá para saber se o app abriu,
+// o botão "Copiar mensagem" serve de alternativa.
+const CONTACT_EMAIL = 'gustavomiranda.enterprise@gmail.com';
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
+    const requiredFields = contactForm.querySelectorAll('[required]');
+    const copyButton = document.getElementById('copy-message');
+    const formStatus = document.getElementById('form-status');
+
+    // Os avisos são nossos, no estilo do site. Sem JavaScript valem os do navegador.
+    contactForm.noValidate = true;
+
+    function validateField(field) {
+        const valid = field.value.trim() !== '';
+        field.setAttribute('aria-invalid', String(!valid));
+        document.getElementById(`${field.id}-error`).hidden = valid;
+        return valid;
+    }
+
+    // Mostra todos os campos que faltam e leva o foco ao primeiro
+    function validateForm() {
+        const invalid = [...requiredFields].filter((field) => !validateField(field));
+        if (invalid.length) {
+            formStatus.textContent = '';
+            invalid[0].focus();
+        }
+        return invalid.length === 0;
+    }
+
+    function readMessage() {
+        const name = contactForm.elements.name.value.trim();
+        const subject = contactForm.elements.subject.value.trim() || 'Contato pelo portfólio';
+        return {
+            subject: `${subject} - ${name}`,
+            body: `${contactForm.elements.message.value.trim()}\n\n${name}`
+        };
+    }
+
+    // O aviso de erro some assim que o campo é corrigido
+    requiredFields.forEach((field) => {
+        field.addEventListener('input', () => {
+            if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+        });
+    });
+
     contactForm.addEventListener('submit', function (event) {
         event.preventDefault();
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const message = document.getElementById('message').value.trim();
+        if (!validateForm()) return;
 
-        const subject = `Contato pelo portfólio - ${name}`;
-        const body = `${message}\n\n${name}\n${email}`;
-        window.location.href = 'mailto:gustavomiranda.enterprise@gmail.com'
+        const { subject, body } = readMessage();
+        formStatus.textContent = 'Abrindo o seu app de e-mail. Se nada acontecer, '
+            + (copyButton.hidden ? 'escreva para o endereço abaixo.' : 'copie a mensagem.');
+        window.location.href = `mailto:${CONTACT_EMAIL}`
             + '?subject=' + encodeURIComponent(subject)
             + '&body=' + encodeURIComponent(body);
     });
+
+    // Só aparece onde o navegador permite copiar
+    if (navigator.clipboard) {
+        copyButton.hidden = false;
+        copyButton.addEventListener('click', async function () {
+            if (!validateForm()) return;
+
+            const { subject, body } = readMessage();
+            try {
+                await navigator.clipboard.writeText(`Para: ${CONTACT_EMAIL}\nAssunto: ${subject}\n\n${body}`);
+                formStatus.textContent = 'Mensagem copiada. Agora é só colar no seu e-mail.';
+            } catch {
+                formStatus.textContent = 'Não foi possível copiar. Escreva para o endereço abaixo.';
+            }
+        });
+    }
 }
 
 

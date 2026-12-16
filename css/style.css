@@ -1,209 +1,68 @@
-#transition-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.8s ease;
-  z-index: 9999;
-}
-body.fade-out #transition-canvas {
-  opacity: 1;
-  pointer-events: all;
-}
-.col {
-    padding: 15px !important;
+/* Estilo do portfólio (index.html e docs/Pages/Copyright.html).
+   A surpresa tem o próprio tema em login.css. */
+
+:root {
+    --bg: #1f1f1f;
+    --surface: #2a2a2a;
+    --line: #3d3d3d;
+    --field-line: #7d8791;
+    --text: #f1f3f5;
+    --muted: #b9c0c7;
+    --accent: #8fc1ee;
+    --accent-ink: #10202f;
+    --error: #ffb4ab;
+    --gutter: 24px;
+    --section-space: clamp(64px, 10vw, 112px);
+    /* Assinatura do site: canto reto que arredonda e brilha na interação */
+    --round: 10px;
+    --glow: 0 0 10px 2px rgba(143, 193, 238, 0.55);
 }
 
-.card-img-top {
-    border-radius: 5px;
-    object-fit: cover;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
-/* A perspectiva fica no contêiner que envolve todos os cards */
-#projetos .row { 
-  perspective: 1000px;
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
 
-/* Suavidade + performance */
-#projetos .card {
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-  will-change: transform;
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
 }
 
-/* Elevação base no hover (todas as posições) */
-#projetos .card:hover {
-  transform: translateY(-10px) scale(1.03);
-  box-shadow: 0 12px 24px rgba(0,0,0,0.30);
-  z-index: 5;
+h1, h2, h3, p {
+    margin: 0;
 }
 
-/* Origem da transformação p/ acentuar o “dobrar” */
-#projetos .col:nth-child(3n+1) .card { transform-origin: left center; }
-#projetos .col:nth-child(3n+3) .card { transform-origin: right center; }
-
-/* Esquerda: inclina levemente p/ dentro */
-#projetos .col:nth-child(3n+1) .card:hover {
-  transform: translateY(-10px) scale(1.03) rotateY(-6deg);
+img {
+    display: block;
+    max-width: 100%;
 }
 
-/* Meio: reto */
-#projetos .col:nth-child(3n+2) .card:hover {
-  transform: translateY(-10px) scale(1.03);
+a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
 }
 
-/* Direita: inclina p/ dentro no outro sentido */
-#projetos .col:nth-child(3n+3) .card:hover {
-  transform: translateY(-10px) scale(1.03) rotateY(6deg);
-}
-
-/* Responsivo: em telas menores (1 por linha), mantem só a elevação */
-@media (max-width: 767.98px) {
-  #projetos .card:hover {
-    transform: translateY(-8px) scale(1.02);
-  }
-}
-
-.header {
-    /* O fundo é o gradiente do #canvas1, que cobre toda a área */
-    min-height: 100vh; /* Ocupa a altura total da tela */
-    width: 100%; /* Largura total */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white; /* Ajuste para visibilidade */
-    position: relative; /* Referência para o canvas de partículas */
-    overflow: hidden;
-}
-
-/* Conteúdo do topo fica por cima do canvas de partículas */
-.header > .navbar,
-.header > .jumbotron {
-    position: relative;
-    z-index: 1;
-}
-
-.nav-title 
-{
-    font-family: 'lato', sans-serif !important;
-    font-weight: bold !important;
-    font-size: 2rem;
-    color: #ffffff !important;
-}
-
-
-.jumbotron{
-    background-color: #d2d2d200;
-    z-index: 0;
-}
-
-.navbar-brand{
-    margin: 0%;
-}
-
-.nav-link 
-{
-    padding: 0px;
-    font-family: 'lato', sans-serif !important;
-    font-size: 1.1rem;
-    color: #ffffff !important;
-    transition: all 0.3s ease; /* Transição suave */
-}
-.nav-link:hover {
-    color: #d2d2d2 !important;
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2) !important;
-}
-.navbar-img {
-    width: 14vh;
-}
-
-.btn-custom {
-    font-family: 'lato', sans-serif !important;
-    border: 2px solid #235A8C;
-    background-color: #235A8C;
-    color: #ffffff;
-    border-radius: 0%;
-    transition: border-radius 0.3s ease, box-shadow 0.3s ease;
-}
-.btn-custom:hover,
-.btn-custom:focus {
-    color: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px 2px #8fc1ee;
-}
-
-/* Navbar com gradiente */
-.bg-gradient {
-    background-color: rgba(220, 220, 220, 0); /* Gradiente de fundo */
-    position: relative; /* Necessário para a camada overlay */
-    z-index: 0; /* Define a camada de fundo */
-}
-
-.body
-{
-    background: rgb(220, 220, 220)
-}
-
-h1, h2, h3, h4, h5, p, a{
-    font-family: 'lato', sans-serif !important;
-}
-
-/* Define o estado inicial da animação (sem JavaScript, as seções ficam visíveis) */
-.js .section
-{
-    opacity: 0; /* Invisível inicialmente */
-    transform: translateY(30px); /* Posiciona ligeiramente abaixo */
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out; /* Transição suave */
-}
-
-/* Estado final - quando a classe 'visible' for adicionada */
-.js .section.visible
-{
-    opacity: 1;
-    transform: translateY(0); /* Volta à posição normal */
-}
-
-
-#canvas1 {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    background: radial-gradient(#6b6b6b, #2b2b2b); /* Escuro o bastante para ler o texto branco */
-}
-
-.love-btn {
-    position: absolute; /* Fica no topo, sem acompanhar a rolagem */
-    top: 20px;
-    right: 25px;
-    font-size: 30px;
-    z-index: 9999;
-    color: red;
-    cursor: pointer;
-    user-select: none;
-    transition: transform 0.3s ease;
-    text-decoration: none;
-    outline: none;
-}
-
-.love-btn:hover,
-.love-btn:focus,
-.love-btn:active {
-    transform: scale(1.3);
-    text-decoration: none;
-    box-shadow: none;
-}
-
-/* Contorno só para quem navega pelo teclado */
-.love-btn:focus-visible,
-.header a:focus-visible,
-.navbar-toggler:focus-visible {
-    outline: 3px solid #ffffff;
+:focus-visible {
+    outline: 3px solid var(--text);
     outline-offset: 3px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
 }
 
 /* Aparece só ao navegar com Tab */
@@ -213,30 +72,421 @@ h1, h2, h3, h4, h5, p, a{
     left: 10px;
     z-index: 10000;
     padding: 10px 15px;
-    background: #ffffff;
-    color: #003667;
+    background: var(--text);
+    color: var(--accent-ink);
 }
 .skip-link:focus {
     top: 10px;
 }
 
-footer a,
-footer a:hover {
-    color: #ffffff;
+/* ==================== BOTÕES ==================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 10px 28px;
+    border: 2px solid var(--accent);
+    border-radius: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-radius 0.3s ease, box-shadow 0.3s ease;
+}
+.btn:hover,
+.btn:focus-visible {
+    border-radius: var(--round);
+    box-shadow: var(--glow);
+}
+.btn-outline {
+    background: transparent;
+    color: var(--accent);
+}
+
+/* ==================== TOPO ==================== */
+.header {
+    position: relative; /* Referência para o canvas de partículas */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+}
+
+#canvas1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background: radial-gradient(#6b6b6b, #2b2b2b); /* Escuro o bastante para ler o texto branco */
+}
+
+/* Emenda suave do topo com o resto da página */
+.header::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 140px;
+    background: linear-gradient(transparent, var(--bg));
+    pointer-events: none;
+}
+
+/* Conteúdo do topo fica por cima do canvas de partículas */
+.nav,
+.hero {
+    position: relative;
+    z-index: 1;
+}
+
+.nav {
+    padding-top: 20px; /* Alinha o menu com o coração */
+}
+.nav ul {
+    display: flex;
+    gap: 4px;
+    margin: 0 0 0 -12px;
+    padding: 0;
+    list-style: none;
+}
+.nav a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 12px;
+    color: var(--text);
+    text-decoration: none;
+}
+@media (max-width: 359.98px) {
+    /* Telas bem estreitas: o menu não pode encostar no coração */
+    .nav ul {
+        gap: 0;
+        margin-left: -8px;
+    }
+    .nav a {
+        padding: 0 8px;
+    }
+}
+.nav a:hover {
+    color: var(--accent);
     text-decoration: underline;
 }
 
-main a {
-    color: #235A8C;
-    text-decoration: underline;
-    overflow-wrap: anywhere;
+.hero {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 24px;
+    padding-bottom: 96px;
+    text-align: center;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+.hero-logo {
+    width: clamp(104px, 16vh, 150px);
+    height: auto;
+}
+.hero h1 {
+    margin-top: 24px;
+    font-size: clamp(2.25rem, 6vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+.hero-welcome {
+    margin-top: 12px;
+    font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+    line-height: 1.35;
+}
+.hero-text {
+    margin-top: 8px;
+}
+.hero .btn {
+    margin-top: 32px;
+    text-shadow: none;
+}
+
+/* Cursor da digitação do nome: sai quando o nome termina */
+.typing::after {
+    content: "";
+    display: inline-block;
+    width: 3px;
+    height: 0.85em;
+    margin-right: -7px;
+    margin-left: 4px;
+    background: var(--accent);
+    vertical-align: -0.08em;
+    animation: blink 0.8s steps(1) infinite;
+}
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* ==================== SEÇÕES ==================== */
+.section {
+    display: grid;
+    gap: 24px;
+    align-content: start;
+    padding-top: var(--section-space);
+    padding-bottom: var(--section-space);
+}
+.section + .section {
+    border-top: 1px solid var(--line);
+}
+.section h2 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+.section-text {
+    max-width: 60ch;
+    font-size: 1.1875rem;
+}
+
+@media (min-width: 800px) {
+    .section {
+        grid-template-columns: 1fr 2fr;
+        gap: 48px;
+    }
+}
+
+/* A última seção ocupa a tela, para o link "Contato" conseguir parar nela */
+#contato {
+    min-height: calc(100vh - 88px);
+}
+
+/* Estado inicial da animação (sem JavaScript, as seções ficam visíveis) */
+/* Quem se move é o conteúdo: mover a seção desviaria a rolagem dos links */
+.js .animate-on-scroll > * {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.js .animate-on-scroll.visible > * {
+    opacity: 1;
+    transform: none;
+}
+
+/* ==================== PROJETOS ==================== */
+.soon {
+    padding: 40px 24px;
+    border: 1px dashed var(--field-line);
+    color: var(--muted);
+    text-align: center;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    perspective: 1000px;
+}
+.card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition: transform 0.4s ease, border-radius 0.3s ease, box-shadow 0.4s ease;
+}
+.card:hover {
+    border-radius: var(--round);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    transform: translateY(-8px) rotateX(3deg);
+}
+.card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+.card-body {
+    padding: 20px;
+}
+.card-body p {
+    margin-top: 8px;
+    color: var(--muted);
+}
+
+/* ==================== CONTATO ==================== */
+.form {
+    display: grid;
+    gap: 20px;
+}
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+.field .optional {
+    color: var(--muted);
+    font-weight: 400;
+}
+.field input,
+.field textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid var(--field-line);
+    border-radius: 0;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    transition: border-color 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease;
+}
+.field textarea {
+    min-height: 152px;
+    resize: vertical;
+}
+.field input:hover,
+.field textarea:hover {
+    border-color: var(--accent);
+}
+.field input:focus,
+.field textarea:focus {
+    border-color: var(--accent);
+    border-radius: var(--round);
+    outline: 2px solid var(--accent);
+    outline-offset: 0;
+    box-shadow: var(--glow);
+}
+.field [aria-invalid="true"] {
+    border-color: var(--error);
+}
+.field-error {
+    margin-top: 6px;
+    color: var(--error);
+    font-size: 1rem;
+}
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.form-status {
+    min-height: 1.6em; /* Reserva a linha, para nada pular quando o aviso aparece */
+    color: var(--accent);
+}
+.form-note {
+    color: var(--muted);
+}
+
+@media (max-width: 479.98px) {
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+
+/* ==================== RODAPÉ ==================== */
+.footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+}
+.footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 24px;
+    min-height: 87px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+.footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text);
+}
+
+/* ==================== PÁGINA DE TEXTO (Copyright) ==================== */
+.page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.page-header {
+    background: radial-gradient(circle at 50% 0, #6b6b6b, #2b2b2b);
+}
+.page-header .container {
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+.page-header a {
+    display: inline-block;
+}
+.page-header img {
+    width: 72px;
+    height: auto;
+}
+.page main {
+    flex: 1;
+    padding-top: clamp(40px, 7vw, 72px);
+    padding-bottom: clamp(40px, 7vw, 72px);
+}
+.page h1 {
+    font-size: clamp(1.875rem, 5vw, 2.5rem);
+    line-height: 1.2;
+}
+.page main p {
+    max-width: 65ch;
+    margin-top: 20px;
+}
+.page main .btn {
+    margin-top: 36px;
+}
+
+/* ==================== SURPRESA ==================== */
+#transition-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    z-index: 9999;
+}
+body.fade-out #transition-canvas {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.love-btn {
+    position: absolute; /* Fica no topo, sem acompanhar a rolagem */
+    top: 20px;
+    right: 25px;
+    font-size: 30px;
+    line-height: 1.5;
+    z-index: 9999;
+    color: red;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.3s ease;
+    text-decoration: none;
+}
+.love-btn:hover,
+.love-btn:focus,
+.love-btn:active {
+    transform: scale(1.3);
 }
 
 /* Para quem pede menos movimento no sistema */
 @media (prefers-reduced-motion: reduce) {
-    .js .section,
-    #projetos .card,
+    html {
+        scroll-behavior: auto;
+    }
+    .js .animate-on-scroll > *,
+    .card,
     .love-btn {
         transition: none;
+    }
+    .card:hover {
+        transform: none;
     }
 }
