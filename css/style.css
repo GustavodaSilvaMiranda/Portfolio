@@ -254,6 +254,74 @@ a {
     text-shadow: none;
 }
 
+/* Criado por js/som-espaco.js. Fica no canto em toda a navegação */
+.sound-button {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--field-line);
+    border-radius: var(--round);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: opacity 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.sound-button svg {
+    flex: none;
+}
+.sound-button span {
+    max-width: 130px;
+    padding: 0 4px 0 10px;
+    overflow: hidden;
+    transition: max-width 0.3s ease, padding 0.3s ease;
+}
+.sound-button:hover {
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+}
+/* Ligado, encolhe e fica apagado para não atrapalhar. Volta com o mouse ou com Tab */
+.sound-button.playing {
+    border-color: var(--accent);
+    opacity: 0.35;
+}
+.sound-button.playing svg {
+    color: var(--accent);
+}
+.sound-button.playing:not(:hover, :focus-visible) span {
+    max-width: 0;
+    padding: 0;
+}
+.sound-button.playing:hover,
+.sound-button.playing:focus-visible {
+    opacity: 1;
+}
+.sound-button:not(.playing) .sound-waves,
+.sound-button.playing .sound-off {
+    display: none;
+}
+/* Em telas estreitas ou de toque, sempre só o ícone */
+@media (max-width: 759.98px), (hover: none) {
+    .sound-button span {
+        display: none;
+    }
+    .sound-button.playing,
+    .sound-button.playing:hover {
+        opacity: 0.5;
+    }
+}
+/* No fim da página, sobra espaço para o botão não cobrir links */
+.js .footer {
+    padding-bottom: 80px;
+}
+
 /* Quase invisível de propósito: aparece com o mouse ou com Tab */
 .terminal-button {
     position: absolute;

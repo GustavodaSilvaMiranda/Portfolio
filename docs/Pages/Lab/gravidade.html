@@ -23,23 +23,43 @@
         <nav class="lab-nav" aria-label="Experimentos">
             <ul>
                 <li><a href="gravidade.html" aria-current="page">Gravidade</a></li>
+                <li><a href="fluidos.html">Fluidos</a></li>
+                <li><a href="solar.html">Sistema solar</a></li>
                 <li><a href="celulas.html">Células</a></li>
                 <li><a href="arvore.html">Árvore</a></li>
+                <li><a href="buraco-negro.html">Buraco negro</a></li>
                 <li><a href="som.html">Som</a></li>
             </ul>
         </nav>
 
         <h1>Gravidade 2D</h1>
         <p>
-            Clique ou toque no espaço para adicionar planetas. Cada um nasce em órbita do sol e também puxa os outros um pouco.
+            Tudo aqui se atrai, e quem se encosta vira um só. Clique ou toque no espaço para criar um objeto em órbita. Com o mouse, arraste para lançar na direção que quiser.
         </p>
         <noscript><p>Este experimento precisa de JavaScript para funcionar.</p></noscript>
 
         <div class="lab">
-            <canvas id="space" class="clickable" role="img" aria-label="Planetas em órbita de um sol"></canvas>
+            <canvas id="space" class="clickable" role="img" aria-label="Estrelas, planetas e asteroides que se atraem"></canvas>
             <div class="lab-controls">
                 <div>
-                    <label for="attraction">Atração <output id="attraction-value" for="attraction">100%</output></label>
+                    <label for="scene">Cena</label>
+                    <select id="scene">
+                        <option value="planets">Sistema planetário</option>
+                        <option value="stars">Duas estrelas</option>
+                        <option value="cloud">Nuvem em colapso</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="kind">Criar</label>
+                    <select id="kind">
+                        <option value="asteroid">Asteroide</option>
+                        <option value="planet" selected>Planeta</option>
+                        <option value="giant">Planeta gigante</option>
+                        <option value="star">Estrela</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="attraction">Força da gravidade <output id="attraction-value" for="attraction">100%</output></label>
                     <input type="range" id="attraction" min="0" max="200" step="10" value="100" data-unit="%">
                 </div>
                 <div>
@@ -47,19 +67,20 @@
                     <input type="range" id="speed" min="20" max="300" step="10" value="100" data-unit="%">
                 </div>
                 <button type="button" class="btn" id="pause">Pausar</button>
-                <button type="button" class="btn btn-outline" id="add">Adicionar planeta</button>
+                <button type="button" class="btn btn-outline" id="add">Criar em um lugar sorteado</button>
                 <button type="button" class="btn btn-outline" id="reset">Reiniciar</button>
-                <p id="count" role="status"></p>
+                <p id="count"></p>
             </div>
         </div>
 
         <p>
-            É um modelo lúdico, não uma simulação científica: as massas, as distâncias e o tempo foram escolhidos para ficar bonito na tela.
+            A força segue a lei de Newton, e as colisões conservam a massa e o movimento. Já as massas, os tamanhos e o tempo foram escolhidos para caber na tela, não são os de astros reais.
             <a href="https://github.com/gustavodasilvamiranda/Portfolio/blob/main/js/lab/gravidade.js">Ver o código</a>.
         </p>
         <a class="btn" href="../../../index.html#laboratorio">Voltar ao portfólio</a>
     </main>
 
+    <script src="../../../js/som-espaco.js"></script>
     <script src="../../../js/lab/base.js"></script>
     <script src="../../../js/lab/gravidade.js"></script>
 </body>

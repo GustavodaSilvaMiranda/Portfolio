@@ -1,6 +1,6 @@
 // Extras para quem gosta de explorar: terminal e efeitos nas partículas do topo.
 // Nada aqui é necessário para usar o site. Usa Particle, particlesArrey, ctx, width,
-// height, reduceMotion e setupDialogClose, que ficam em js/script.js.
+// height, reduceMotion e setupDialogClose, que ficam em js/script.js, e spaceSound, de js/som-espaco.js.
 (function () {
     // ==================== EFEITOS NAS PARTÍCULAS ====================
     // As partículas só mudam enquanto um efeito está ligado. Depois, os métodos originais voltam.
@@ -191,6 +191,10 @@
         }],
         ['gravity', () => print(toggleGravity())],
         ['stars', () => print(toggleStars())],
+        ['sound', () => {
+            if (!spaceSound) return print('Este navegador não consegue criar o som.');
+            return print(spaceSound.toggle() ? 'Som ligado. Use sound de novo para desligar.' : 'Som desligado.');
+        }],
         ['clear', () => output.replaceChildren()],
         ['exit', () => terminal.close()]
     ]);

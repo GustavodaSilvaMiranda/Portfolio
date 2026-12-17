@@ -73,6 +73,7 @@
         }
         if (playing) audio.context.resume();
         updateSound();
+        if (typeof spaceSound !== 'undefined' && spaceSound) spaceSound.setQuiet(playing); // O fundo do site espera
         soundButton.textContent = playing ? 'Desligar o som' : 'Ligar o som';
     }
 
