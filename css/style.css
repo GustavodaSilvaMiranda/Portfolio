@@ -555,7 +555,9 @@ a {
 
 /* ==================== EXPERIÊNCIA ==================== */
 .timeline {
-    display: grid;
+    /* No celular, o mais recente fica em cima; no HTML, a ordem é do mais antigo ao mais novo */
+    display: flex;
+    flex-direction: column-reverse;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -564,7 +566,7 @@ a {
     position: relative;
     padding: 0 0 40px 32px;
 }
-.timeline > li:last-child {
+.timeline > li:first-child {
     padding-bottom: 0;
 }
 /* Linha e ponto, como a rede de partículas do topo */
@@ -577,7 +579,7 @@ a {
     width: 2px;
     background: var(--line);
 }
-.timeline > li:last-child::before {
+.timeline > li:first-child::before {
     display: none;
 }
 .timeline > li::after {
@@ -627,6 +629,10 @@ a {
 .timeline [open] summary::after {
     transform: rotate(45deg);
 }
+.timeline [open] .more,
+.timeline details:not([open]) .less {
+    display: none;
+}
 .timeline summary:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -652,10 +658,48 @@ a {
     background: var(--accent);
 }
 
+/* Em telas largas, os marcos ficam lado a lado, ligados por uma linha */
+@media (min-width: 760px) {
+    .timeline {
+        display: grid;
+        grid-auto-columns: minmax(240px, 1fr);
+        grid-auto-flow: column;
+        gap: 32px;
+        align-items: start;
+        overflow-x: auto; /* Com muitos marcos, rola para o lado */
+        /* Folga para o brilho do ponto aberto não ser cortado, sem mudar o alinhamento */
+        margin: -12px;
+        padding: 18px 12px 12px;
+    }
+    .timeline > li,
+    .timeline > li:first-child {
+        padding: 36px 0 0;
+    }
+    .timeline > li:first-child::before {
+        display: block;
+    }
+    .timeline > li:last-child::before {
+        display: none;
+    }
+    .timeline > li::before {
+        top: 13px;
+        right: -32px; /* Vai até o próximo ponto, passando pelo espaço entre os marcos */
+        bottom: auto;
+        left: 14px;
+        width: auto;
+        height: 2px;
+    }
+    .timeline > li::after {
+        top: 7px;
+    }
+}
+
 /* ==================== PROJETOS ==================== */
-/* A constelação e os cards usam a largura toda, com o título em cima */
+/* A constelação, a linha do tempo e os cards usam a largura toda, com o título em cima */
 #habilidades,
-#projetos {
+#experiencia,
+#projetos,
+#laboratorio {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
 }
@@ -1070,6 +1114,83 @@ a {
     margin-top: 6px;
     color: var(--muted);
 }
+/* Portais (js/portais.js): cada experimento é um círculo com uma prévia animada */
+.lab-list.portals {
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 40px 24px;
+}
+.portals li,
+.portals li:hover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: center;
+}
+.portal {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #10151c 55%, #1b2633);
+    box-shadow: 0 0 18px 2px rgba(91, 155, 213, 0.25), inset 0 0 22px rgba(143, 193, 238, 0.25);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.portal canvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+/* A borda de luz que gira */
+.portal::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent, var(--accent), transparent 30%, #5b9bd5, transparent 60%, var(--text), transparent 85%);
+    -webkit-mask: radial-gradient(circle, transparent 68%, #000 70%);
+    mask: radial-gradient(circle, transparent 68%, #000 70%);
+    animation: portal-spin 6s linear infinite;
+}
+@keyframes portal-spin {
+    to { transform: rotate(1turn); }
+}
+.portals li:hover .portal,
+.portals li:focus-within .portal {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px 6px rgba(143, 193, 238, 0.45), inset 0 0 26px rgba(143, 193, 238, 0.4);
+}
+.portals li:hover .portal::before,
+.portals li:focus-within .portal::before {
+    animation-duration: 1.5s;
+}
+.portals a {
+    font-size: 1.125rem;
+}
+.portals p {
+    max-width: 26ch;
+}
+/* Tela que cresce a partir do portal clicado */
+.portal-jump {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: radial-gradient(circle at var(--x) var(--y), #8fc1ee, #2b4a68 25%, var(--bg) 60%);
+    clip-path: circle(0 at var(--x) var(--y));
+    pointer-events: none;
+    visibility: hidden;
+}
+.portal-jump.open {
+    visibility: visible;
+    animation: portal-open 0.55s ease-in forwards;
+}
+@keyframes portal-open {
+    to { clip-path: circle(150% at var(--x) var(--y)); }
+}
+
 .lab-nav ul {
     display: flex;
     flex-wrap: wrap;
@@ -1202,6 +1323,9 @@ body.fade-out #transition-canvas {
         transition: none;
     }
     .project-dialog[open] {
+        animation: none;
+    }
+    .portal::before {
         animation: none;
     }
     .signal {
