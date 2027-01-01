@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Girassol e ângulo de ouro, um experimento do laboratório de Gustavo Miranda.">
+    <meta name="theme-color" content="#2b2b2b">
+    <title>Girassol | Gustavo Miranda</title>
+    <link rel="icon" href="../../../assets/images/Logo/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="page">
+    <header class="page-header">
+        <div class="container">
+            <a href="../../../index.html"><img src="../../../assets/images/Logo/LogoBranco.png" alt="Gustavo Miranda, página inicial"></a>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="lab-nav" aria-label="Experimentos">
+            <ul>
+                <li><a href="gravidade.html">Gravidade</a></li>
+                <li><a href="fluidos.html">Fluidos</a></li>
+                <li><a href="solar.html">Sistema solar</a></li>
+                <li><a href="celulas.html">Células</a></li>
+                <li><a href="arvore.html">Árvore</a></li>
+                <li><a href="girassol.html" aria-current="page">Girassol</a></li>
+                <li><a href="buraco-negro.html">Buraco negro</a></li>
+                <li><a href="som.html">Som</a></li>
+            </ul>
+        </nav>
+
+        <h1>Girassol</h1>
+        <p>
+            Cada semente nasce no centro, girada em relação à anterior, e empurra as outras para fora. Mude o giro e veja o padrão se desfazer. A flor acompanha o sol, que segue o mouse ou o toque.
+        </p>
+        <noscript><p>Este experimento precisa de JavaScript para funcionar.</p></noscript>
+
+        <div class="lab">
+            <canvas id="space" class="clickable" role="img" aria-label="Girassol com as sementes em espiral, virado para um sol que se move"></canvas>
+            <div class="lab-controls">
+                <div>
+                    <label for="angle">Giro entre sementes <output id="angle-value" for="angle">137,5°</output></label>
+                    <input type="range" id="angle" min="90" max="180" step="0.1" value="137.5" data-unit="°">
+                </div>
+                <div>
+                    <label for="seeds">Sementes <output id="seeds-value" for="seeds">600</output></label>
+                    <input type="range" id="seeds" min="200" max="900" step="10" value="600" data-unit="">
+                </div>
+                <button type="button" class="btn" id="pause">Pausar</button>
+                <button type="button" class="btn btn-outline" id="bloom">Florescer de novo</button>
+                <button type="button" class="btn btn-outline golden" id="golden" aria-pressed="true">Ângulo de ouro</button>
+                <button type="button" class="btn btn-outline golden" id="spirals" aria-pressed="false">Mostrar espirais</button>
+                <p id="note" role="status"></p>
+            </div>
+            <div class="lab-text">
+                <p>
+                    Na natureza, só os girassóis jovens acompanham o sol. Os adultos costumam ficar virados para o leste.
+                    <a href="https://github.com/gustavodasilvamiranda/Portfolio/blob/main/js/lab/girassol.js">Ver o código</a>.
+                </p>
+                <section class="golden-info" aria-labelledby="golden-title">
+                    <h2 id="golden-title">Como o ângulo de ouro distribui as sementes</h2>
+                    <p>
+                        Um girassol precisa encaixar centenas de sementes sem deixar buracos. A regra é simples: cada semente nova gira o mesmo ângulo em relação à anterior. O segredo está na escolha do ângulo.
+                    </p>
+                    <div class="golden-figures">
+                        <figure>
+                            <canvas id="golden-circle" role="img" aria-label="Círculo dividido em um arco de 137,5 graus e outro de 222,5 graus"></canvas>
+                            <figcaption><strong>De onde vem o ângulo.</strong> É uma volta inteira dividida na proporção áurea. A parte maior tem 222,5°, e a menor tem 137,5°. A menor é o ângulo de ouro.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="golden-gaps" role="img" aria-label="Treze sementes colocadas em volta de um círculo, cada uma dentro de um dos maiores espaços livres"></canvas>
+                            <figcaption><strong>Cada semente acha espaço.</strong> Com o giro de 137,5°, a próxima sempre cai dentro de um dos maiores espaços livres (azul), e nunca em cima de outra.</figcaption>
+                        </figure>
+                        <figure class="wide">
+                            <canvas id="golden-flowers" role="img" aria-label="Três girassóis: com 120 graus as sementes formam 3 filas, com 135 graus formam 8, e com 137,5 graus preenchem todo o miolo"></canvas>
+                            <figcaption><strong>Poucos graus mudam tudo.</strong> 120° é um terço de volta: a quarta semente se alinha com a primeira, e sobram três filas. Com 135°, isso acontece na nona. As três flores têm o mesmo número de sementes.</figcaption>
+                        </figure>
+                    </div>
+                    <p>
+                        Por que logo esse ângulo? Ângulos como 120° são uma fração simples da volta, então as sementes acabam se repetindo nas mesmas direções e formam filas. O ângulo de ouro é o que mais foge das frações simples: por mais voltas que se dê, uma semente nunca cai exatamente na direção de outra.
+                    </p>
+                    <p>
+                        Claro que a flor não faz conta nenhuma. Cada semente surge onde há mais espaço, e o resultado natural fica muito perto do ângulo de ouro.
+                    </p>
+                    <p id="tries-title"><strong>Teste no girassol:</strong></p>
+                    <div class="golden-actions" role="group" aria-labelledby="tries-title">
+                        <button type="button" class="btn btn-outline" data-angle="120">120°</button>
+                        <button type="button" class="btn btn-outline" data-angle="135">135°</button>
+                        <button type="button" class="btn btn-outline" data-angle="137.5">137,5°</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <a class="btn" href="../../../index.html#laboratorio">Voltar ao portfólio</a>
+    </main>
+
+    <script src="../../../js/som-espaco.js"></script>
+    <script src="../../../js/lab/base.js"></script>
+    <script src="../../../js/lab/girassol.js"></script>
+    <script src="../../../js/lab/figuras.js"></script>
+    <script src="../../../js/lab/angulo-ouro.js"></script>
+</body>
+</html>

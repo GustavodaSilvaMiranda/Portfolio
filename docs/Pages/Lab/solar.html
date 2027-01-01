@@ -27,6 +27,7 @@
                 <li><a href="solar.html" aria-current="page">Sistema solar</a></li>
                 <li><a href="celulas.html">Células</a></li>
                 <li><a href="arvore.html">Árvore</a></li>
+                <li><a href="girassol.html">Girassol</a></li>
                 <li><a href="buraco-negro.html">Buraco negro</a></li>
                 <li><a href="som.html">Som</a></li>
             </ul>
@@ -34,47 +35,134 @@
 
         <h1>Sistema solar</h1>
         <p>
-            Clique ou toque no Sol ou em um planeta para conhecer os dados dele. Clique de novo para chegar perto, e mais uma vez para descer até a superfície.
+            Clique ou toque em um astro para conhecer os dados dele. Clique de novo para chegar perto, e mais uma vez para descer até a superfície. Escolha uma data para ver onde os planetas estavam, ou troque de modo para comparar os tamanhos e as distâncias reais.
         </p>
         <noscript><p>Este experimento precisa de JavaScript para funcionar.</p></noscript>
 
         <div class="lab">
-            <canvas id="space" class="clickable" role="img" aria-label="Os oito planetas em órbita do Sol"></canvas>
+            <canvas id="space" class="clickable" role="img" aria-label="Os planetas, Plutão e um cometa em órbita do Sol"></canvas>
             <div class="lab-controls">
+                <div>
+                    <label for="mode">Modo</label>
+                    <select id="mode">
+                        <option value="explore">Explorar</option>
+                        <option value="compare">Comparar tamanhos</option>
+                        <option value="journey">Distâncias reais</option>
+                    </select>
+                </div>
                 <div>
                     <label for="planet">Astro</label>
                     <select id="planet"></select>
                 </div>
-                <div>
+                <div data-modes="explore">
+                    <label for="date">Data</label>
+                    <input type="date" id="date" min="1800-01-01" max="2050-12-31">
+                </div>
+                <div data-modes="compare" hidden>
+                    <label for="lineup">Do maior ao menor <output id="lineup-value" for="lineup"></output></label>
+                    <input type="range" id="lineup" min="0" max="9" step="0.01" value="0">
+                </div>
+                <div data-modes="journey" hidden>
+                    <label for="journey">Milhões de km <output id="journey-value" for="journey">0</output></label>
+                    <input type="range" id="journey" min="0" max="6000" step="1" value="0">
+                </div>
+                <div data-modes="explore">
                     <label for="zoom">Zoom <output id="zoom-value" for="zoom">0%</output></label>
                     <input type="range" id="zoom" min="0" max="100" step="1" value="0" data-unit="%">
                 </div>
-                <div>
+                <div data-modes="explore">
                     <label for="speed">Dias por segundo <output id="speed-value" for="speed">30</output></label>
                     <input type="range" id="speed" min="1" max="400" step="1" value="30" data-unit="">
                 </div>
-                <button type="button" class="btn" id="approach">Aproximar</button>
+                <button type="button" class="btn" id="approach" data-modes="explore">Aproximar</button>
+                <button type="button" class="btn" id="travel" data-modes="journey" hidden>Viajar do Sol a Plutão</button>
+                <button type="button" class="btn btn-outline" id="light" data-modes="journey" hidden>Soltar um pulso de luz</button>
                 <button type="button" class="btn btn-outline" id="pause">Pausar</button>
                 <button type="button" class="btn btn-outline" id="reset">Reiniciar</button>
                 <p id="clock"></p>
             </div>
+            <div class="lab-text">
+                <div role="status">
+                    <p id="facts"></p>
+                    <p id="about"></p>
+                </div>
+
+                <p>
+                    O que é real aqui? Em “Explorar”, cada planeta aparece na direção em que estava na data escolhida, segundo dados da NASA que valem de 1800 a 2050. Os tamanhos ficam em escala em “Comparar tamanhos”, e em “Distâncias reais” as distâncias também. As superfícies são ilustrações, e o cometa se inspira no 67P, mas a órbita dele é inventada.
+                    <a href="https://github.com/gustavodasilvamiranda/Portfolio/blob/main/js/lab/solar.js">Ver o código</a>.
+                </p>
+                <section aria-labelledby="you-title">
+                    <h2 id="you-title">Você em outros mundos</h2>
+                    <p>
+                        Coloque sua idade e seu peso. Os números ficam só nesta página: nada é salvo nem enviado.
+                    </p>
+                    <div class="you-fields">
+                        <label>Idade, em anos <input type="number" id="age" min="0" max="130" step="1" value="20" inputmode="numeric" autocomplete="off"></label>
+                        <label>Peso, em kg <input type="number" id="weight" min="1" max="500" step="0.1" value="70" inputmode="decimal" autocomplete="off"></label>
+                    </div>
+                    <table class="you-table">
+                        <thead><tr><th scope="col">Lugar</th><th scope="col">Sua idade</th><th scope="col">Na balança</th></tr></thead>
+                        <tbody id="you"></tbody>
+                    </table>
+                    <p>
+                        A idade é o número de voltas que cada planeta deu em torno do Sol desde que você nasceu. Os planetas gigantes não têm chão, então o peso vale para o alto das nuvens.
+                    </p>
+                </section>
+                <section class="golden-info" aria-labelledby="solar-title">
+                    <h2 id="solar-title">Como funciona o sistema solar</h2>
+                    <div class="golden-figures">
+                        <figure class="wide">
+                            <canvas id="solar-stars" role="img" aria-label="Uma estrela como o Sol vira gigante vermelha, solta gás e deixa uma anã branca; uma com muita massa vira supergigante, explode em supernova e deixa uma estrela de nêutrons ou um buraco negro"></canvas>
+                            <figcaption><strong>O ciclo de vida das estrelas.</strong> Uma estrela brilha enquanto tem combustível no centro. O do Sol ainda dura uns 5 bilhões de anos. Quando acabar, ele vai inchar e virar uma gigante vermelha. Depois, vai soltar suas camadas de gás, até sobrar só o núcleo: uma anã branca, que esfria aos poucos. Já uma estrela com muito mais massa gasta tudo bem mais rápido e morre em uma explosão, a supernova. O que sobra é uma estrela de nêutrons ou um buraco negro.</figcaption>
+                        </figure>
+                        <figure class="wide">
+                            <canvas id="solar-seasons" role="img" aria-label="A Terra dá a volta no Sol com o eixo sempre inclinado para o mesmo lado"></canvas>
+                            <figcaption><strong>Por que existem as estações.</strong> O motivo não é a distância, e sim a inclinação da Terra. Em dezembro, o Hemisfério Sul está inclinado para o Sol, e é verão no Brasil. Em junho, é a vez do Hemisfério Norte.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="solar-moon" role="img" aria-label="A Lua gira em volta da Terra, e a parte iluminada que vemos muda"></canvas>
+                            <figcaption><strong>As fases da Lua.</strong> Metade da Lua está sempre iluminada pelo Sol. O que muda é quanto dessa metade dá para ver daqui. A Lua grande, embaixo, mostra como ela aparece para quem está no Brasil.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="solar-eclipse" role="img" aria-label="Em cima, a sombra da Lua passa longe da Terra; embaixo, ela cai sobre a Terra"></canvas>
+                            <figcaption><strong>Por que não há eclipse todo mês.</strong> O caminho da Lua é um pouco inclinado. Quase sempre a sombra dela passa acima ou abaixo da Terra. O eclipse só acontece quando o Sol, a Lua e a Terra se alinham. A inclinação está exagerada.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="solar-day" role="img" aria-label="Vênus completa a volta no Sol antes de terminar um giro em torno de si"></canvas>
+                            <figcaption><strong>Dia e ano.</strong> Um giro em torno de si é um dia, e uma volta em torno do Sol é um ano. Vênus é tão lento que completa a volta no Sol antes de terminar um giro. E ainda gira ao contrário da maioria dos planetas.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="solar-transit" role="img" aria-label="Um planeta passa na frente da estrela, e o brilho dela cai um pouco"></canvas>
+                            <figcaption><strong>Planetas em outras estrelas.</strong> Quando um planeta passa na frente da estrela, o brilho dela cai um pouquinho. Assim já foram descobertos milhares de mundos.</figcaption>
+                        </figure>
+                    </div>
+                    <h3>Para que serve</h3>
+                    <p>
+                        O calendário nasceu da observação do Sol e da Lua. Hoje, conhecer as órbitas ajuda a manter satélites no lugar, a levar sondas a outros planetas na data certa e a vigiar asteroides que passam perto da Terra.
+                    </p>
+                    <p id="tries-title"><strong>Teste no quadro:</strong></p>
+                    <div class="golden-actions" role="group" aria-labelledby="tries-title">
+                        <button type="button" class="btn btn-outline" data-try="compare">A Terra perto do Sol</button>
+                        <button type="button" class="btn btn-outline" data-try="journey">Viajar pelo vazio</button>
+                        <button type="button" class="btn btn-outline" data-try="light">Viagem da luz</button>
+                        <button type="button" class="btn btn-outline" data-try="explore">Encontrar Plutão</button>
+                    </div>
+                </section>
+            </div>
         </div>
 
-        <div role="status">
-            <p id="facts"></p>
-            <p id="about"></p>
-        </div>
-
-        <p>
-            O tempo de cada órbita é real, com dados arredondados da NASA. Os tamanhos, as distâncias e as posições iniciais não: em escala, os planetas seriam pequenos demais para aparecer. As superfícies são ilustrações.
-            <a href="https://github.com/gustavodasilvamiranda/Portfolio/blob/main/js/lab/solar.js">Ver o código</a>.
-        </p>
         <a class="btn" href="../../../index.html#laboratorio">Voltar ao portfólio</a>
     </main>
 
     <script src="../../../js/som-espaco.js"></script>
     <script src="../../../js/lab/base.js"></script>
     <script src="../../../js/lab/solar-superficies.js"></script>
+    <script src="../../../js/lab/solar-ceu.js"></script>
+    <script src="../../../js/lab/solar-longe.js"></script>
+    <script src="../../../js/lab/solar-cometa.js"></script>
+    <script src="../../../js/lab/solar-escala.js"></script>
     <script src="../../../js/lab/solar.js"></script>
+    <script src="../../../js/lab/figuras.js"></script>
+    <script src="../../../js/lab/solar-figuras.js"></script>
 </body>
 </html>

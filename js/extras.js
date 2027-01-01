@@ -163,10 +163,10 @@
 
     // Os textos vêm da própria página, para não precisar atualizar em dois lugares
     const commands = new Map([
-        ['help', () => print(`Comandos: ${[...commands.keys()].join(', ')}`)],
+        ['help', () => print(`Comandos disponíveis: ${[...commands.keys()].join(', ')}`)],
         ['about', () => {
             print(texts('#sobre .section-text').join('\n'));
-            printLink('Ir para Sobre', '#sobre');
+            printLink('Ir para Sobre mim', '#sobre');
         }],
         ['skills', () => {
             document.querySelectorAll('.skill-group').forEach((group) => {
@@ -180,7 +180,7 @@
             printLink('Ir para Experiência', '#experiencia');
         }],
         ['projects', () => {
-            print(texts('.project h3').join('\n'));
+            print(texts('.project h3').join('\n') || 'Em breve.');
             printLink('Ir para Projetos', '#projetos');
         }],
         ['lab', () => document.querySelectorAll('.lab-list a').forEach((link) =>

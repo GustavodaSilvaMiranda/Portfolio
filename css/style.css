@@ -381,6 +381,9 @@ a {
     max-width: 60ch;
     font-size: 1.1875rem;
 }
+.section-text + .section-text {
+    margin-top: 16px;
+}
 
 @media (min-width: 800px) {
     .section {
@@ -662,7 +665,7 @@ a {
 @media (min-width: 760px) {
     .timeline {
         display: grid;
-        grid-auto-columns: minmax(240px, 1fr);
+        grid-auto-columns: minmax(210px, 1fr);
         grid-auto-flow: column;
         gap: 32px;
         align-items: start;
@@ -702,6 +705,12 @@ a {
 #laboratorio {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
+}
+.soon {
+    padding: 40px 24px;
+    border: 1px dashed var(--field-line);
+    color: var(--muted);
+    text-align: center;
 }
 .projects {
     display: grid;
@@ -1216,6 +1225,12 @@ a {
 @media (min-width: 800px) {
     .lab {
         grid-template-columns: minmax(0, 1fr) 272px;
+        grid-template-rows: auto 1fr; /* A sobra de altura vai para o texto, que não sai de perto do quadro */
+    }
+    .lab-controls {
+        grid-row: 1 / span 2;
+        grid-column: 2;
+        align-self: start;
     }
 }
 .lab canvas {
@@ -1270,6 +1285,221 @@ a {
 }
 .lab-controls p {
     color: var(--muted);
+}
+/* Descrição do experimento, logo abaixo do quadro */
+.page main .lab-text > :first-child,
+.page main .lab-text > :first-child > :first-child {
+    margin-top: 0;
+}
+.golden-info {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid #8a6a2a;
+}
+.golden-info h2 {
+    color: #ffd97a;
+    font-size: 1.5rem;
+    line-height: 1.3;
+}
+.lab-controls input[type="date"],
+.you-fields input {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 6px;
+    padding: 10px 14px;
+    border: 1px solid var(--field-line);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--text);
+    color-scheme: dark;
+    font: inherit;
+}
+.you-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 200px));
+    align-items: end;
+    gap: 16px;
+    margin-top: 20px;
+}
+.you-fields label {
+    font-weight: 700;
+}
+.you-table {
+    width: 100%;
+    max-width: 560px;
+    margin: 20px 0;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+.you-table th,
+.you-table td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+}
+.you-table th:first-child {
+    padding-left: 0;
+    text-align: left;
+}
+.lab-stage {
+    min-width: 0;
+}
+.piano {
+    position: relative;
+    height: 150px;
+    margin-top: 12px;
+    touch-action: pan-y; /* Escorregar para os lados toca; para cima e para baixo, rola a página */
+    user-select: none;
+    -webkit-user-select: none;
+}
+.key {
+    position: absolute;
+    top: 0;
+    margin: 0;
+    padding: 0 0 8px;
+    border: 1px solid #1f1f1f;
+    border-radius: 0 0 6px 6px;
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+    touch-action: pan-y;
+}
+.key.white {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 100%;
+    background: #eef1f4;
+    color: #3b4650;
+}
+.key.black {
+    z-index: 1;
+    height: 60%;
+    background: #23282e;
+}
+.key.white.pressed {
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+.key.black.pressed {
+    background: #4d8cc7;
+}
+.key:focus-visible {
+    z-index: 2;
+    outline-color: #f2c14e;
+    outline-offset: -3px;
+}
+.bars {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+.bar {
+    position: relative;
+    height: 150px;
+    cursor: ns-resize;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.bar::before,
+.bar::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 28px;
+    left: 0;
+    height: calc(100% - 28px);
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+.bar::after {
+    border: 0;
+    background: var(--accent);
+    transform: scaleY(var(--level, 0));
+    transform-origin: bottom;
+}
+.bar span {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    color: var(--muted);
+    text-align: center;
+}
+.golden-info h3 {
+    margin-top: 40px;
+    font-size: 1.25rem;
+}
+#generation {
+    white-space: pre-line;
+}
+.lab .population {
+    height: 72px;
+    margin-top: 12px;
+    background: var(--bg);
+}
+.golden-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+.golden-figures figure {
+    position: relative;
+    margin: 0;
+}
+.replay {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: rgba(31, 31, 31, 0.8);
+    color: var(--text);
+    opacity: 0.5; /* Discreto, para não tapar o desenho */
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.replay:hover,
+.replay:focus-visible {
+    opacity: 1;
+}
+.lab .golden-figures canvas {
+    height: 300px;
+}
+.golden-figures .wide {
+    grid-column: 1 / -1;
+}
+.golden-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.page main .golden-actions .btn {
+    margin-top: 12px;
+}
+.golden-figures figcaption {
+    margin-top: 12px;
+    color: var(--muted);
+}
+.golden-figures strong {
+    color: var(--text);
+}
+.lab-controls p:empty {
+    display: none;
+}
+.page main .lab-controls .golden[aria-pressed="true"] {
+    border-color: #f2c14e;
+    color: #ffd97a;
+    box-shadow: 0 0 10px 2px rgba(242, 193, 78, 0.4);
 }
 
 /* ==================== SURPRESA ==================== */

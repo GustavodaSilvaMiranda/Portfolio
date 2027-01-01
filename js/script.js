@@ -188,8 +188,9 @@ function resizeCanvas() {
     const density = Math.min(window.devicePixelRatio || 1, 2);
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    canvas.width = Math.round(width * density);
-    canvas.height = Math.round(height * density);
+    // Para baixo: um pixel a mais na borda nunca seria apagado por inteiro e juntaria riscos
+    canvas.width = Math.floor(width * density);
+    canvas.height = Math.floor(height * density);
     ctx.setTransform(density, 0, 0, density, 0, 0);
 }
 resizeCanvas();

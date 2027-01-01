@@ -27,6 +27,7 @@
                 <li><a href="solar.html">Sistema solar</a></li>
                 <li><a href="celulas.html">Células</a></li>
                 <li><a href="arvore.html" aria-current="page">Árvore</a></li>
+                <li><a href="girassol.html">Girassol</a></li>
                 <li><a href="buraco-negro.html">Buraco negro</a></li>
                 <li><a href="som.html">Som</a></li>
             </ul>
@@ -34,7 +35,7 @@
 
         <h1>Árvore fractal</h1>
         <p>
-            Uma regra só, repetida: cada galho termina em dois galhos menores. Mude os valores e veja quanta forma diferente aparece.
+            Uma regra só, repetida: cada galho termina em dois galhos menores. Mude os valores e veja quantas formas diferentes aparecem.
         </p>
         <noscript><p>Este experimento precisa de JavaScript para funcionar.</p></noscript>
 
@@ -54,20 +55,48 @@
                     <input type="range" id="ratio" min="50" max="80" step="1" value="75" data-unit="%">
                 </div>
                 <button type="button" class="btn" id="pause">Pausar</button>
+                <button type="button" class="btn btn-outline golden" id="golden" aria-pressed="false">Proporção áurea</button>
                 <button type="button" class="btn btn-outline" id="random">Sortear</button>
                 <button type="button" class="btn btn-outline" id="reset">Reiniciar</button>
+                <p id="golden-note" hidden><a href="#golden-info">Veja como funciona</a></p>
+            </div>
+            <div class="lab-text">
+                <p>
+                    Com 12 níveis, a árvore tem 4.095 galhos, todos criados pela mesma regra.
+                    <a href="https://github.com/gustavodasilvamiranda/Portfolio/blob/main/js/lab/arvore.js">Ver o código</a>.
+                </p>
+                <section id="golden-info" class="golden-info" aria-labelledby="golden-title" hidden>
+                    <h2 id="golden-title">Como funciona a proporção áurea</h2>
+                    <p>
+                        Imagine cortar uma linha em duas partes, uma maior e outra menor. Existe um único ponto de corte em que a linha inteira é 1,618 vez maior que a parte maior, e a parte maior também é 1,618 vez maior que a menor. Esse número se chama φ (fi), e essa divisão é a proporção áurea.
+                    </p>
+                    <p>
+                        Nesta árvore, cada galho tem 61,8% do tamanho do anterior, que é o mesmo que dividir por φ. Isso causa dois efeitos curiosos:
+                    </p>
+                    <div class="golden-figures">
+                        <figure>
+                            <canvas id="golden-sum" role="img" aria-label="O segundo e o terceiro galhos, lado a lado, têm o mesmo comprimento do primeiro"></canvas>
+                            <figcaption><strong>Cada galho é a soma dos dois seguintes.</strong> Se o primeiro mede 100, os próximos medem 61,8 e 38,2, que juntos dão 100 de novo.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="golden-path" role="img" aria-label="Caminho pelos galhos que se afasta do centro da árvore e volta exatamente até ele"></canvas>
+                            <figcaption><strong>As pontas se encostam sem se cruzar.</strong> Um galho se afasta do centro (dourado), o seguinte sobe reto e os outros voltam (azul). Quanto mais níveis, mais a volta se aproxima da ida, sem nunca passar do meio.</figcaption>
+                        </figure>
+                    </div>
+                    <p>
+                        Com 60°, galhos maiores que 61,8% fariam os dois lados se cruzarem, e galhos menores deixariam um vão entre eles.
+                    </p>
+                </section>
             </div>
         </div>
 
-        <p>
-            Com 12 níveis, a árvore tem 4.095 galhos, todos criados pela mesma regra.
-            <a href="https://github.com/gustavodasilvamiranda/Portfolio/blob/main/js/lab/arvore.js">Ver o código</a>.
-        </p>
         <a class="btn" href="../../../index.html#laboratorio">Voltar ao portfólio</a>
     </main>
 
     <script src="../../../js/som-espaco.js"></script>
     <script src="../../../js/lab/base.js"></script>
+    <script src="../../../js/lab/figuras.js"></script>
+    <script src="../../../js/lab/proporcao.js"></script>
     <script src="../../../js/lab/arvore.js"></script>
 </body>
 </html>

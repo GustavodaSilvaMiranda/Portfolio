@@ -51,8 +51,9 @@ function createLab({ onResize, onFrame }) {
         const density = Math.min(window.devicePixelRatio || 1, 2);
         lab.width = canvas.clientWidth;
         lab.height = canvas.clientHeight;
-        canvas.width = Math.round(lab.width * density);
-        canvas.height = Math.round(lab.height * density);
+        // Para baixo: com a tela em 125%, um pixel a mais na borda nunca seria apagado por inteiro e juntaria riscos
+        canvas.width = Math.floor(lab.width * density);
+        canvas.height = Math.floor(lab.height * density);
         ctx.setTransform(density, 0, 0, density, 0, 0);
         onResize();
     }

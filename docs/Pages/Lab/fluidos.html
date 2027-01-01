@@ -27,6 +27,7 @@
                 <li><a href="solar.html">Sistema solar</a></li>
                 <li><a href="celulas.html">Células</a></li>
                 <li><a href="arvore.html">Árvore</a></li>
+                <li><a href="girassol.html">Girassol</a></li>
                 <li><a href="buraco-negro.html">Buraco negro</a></li>
                 <li><a href="som.html">Som</a></li>
             </ul>
@@ -34,7 +35,7 @@
 
         <h1>Fluidos</h1>
         <p>
-            Passe o mouse para empurrar a tinta, ou clique e toque para soltar um jato. Sem ninguém mexer, sai um jato sozinho de vez em quando.
+            Passe o mouse para empurrar o fluido, e clique ou toque para soltar um jato. No túnel de vento, arraste o obstáculo. No celular, ligue antes o botão “Mexer com o dedo”.
         </p>
         <noscript><p>Este experimento precisa de JavaScript para funcionar.</p></noscript>
 
@@ -42,28 +43,120 @@
             <canvas id="space" class="clickable" role="img" aria-label="Tinta que gira e se mistura em um líquido"></canvas>
             <div class="lab-controls">
                 <div>
-                    <label for="force">Força <output id="force-value" for="force">100%</output></label>
-                    <input type="range" id="force" min="20" max="200" step="10" value="100" data-unit="%">
+                    <label for="scene">Cena</label>
+                    <select id="scene">
+                        <option value="free">Tinta livre</option>
+                        <option value="tunnel">Túnel de vento</option>
+                        <option value="smoke">Fumaça</option>
+                        <option value="mix">Mistura</option>
+                    </select>
                 </div>
                 <div>
-                    <label for="life">Duração da tinta <output id="life-value" for="life">8 s</output></label>
-                    <input type="range" id="life" min="2" max="20" step="1" value="8" data-unit=" s">
+                    <label for="view">Ver</label>
+                    <select id="view">
+                        <option value="ink">Tinta</option>
+                        <option value="leaves">Folhinhas</option>
+                        <option value="speed">Velocidade</option>
+                        <option value="spin">Giro</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="liquid">Fluido</label>
+                    <select id="liquid">
+                        <option value="water">Fino, como água</option>
+                        <option value="oil">Médio, como óleo</option>
+                        <option value="honey">Grosso, como mel</option>
+                    </select>
+                </div>
+                <div data-scenes="tunnel" hidden>
+                    <label for="shape">Obstáculo</label>
+                    <select id="shape">
+                        <option value="circle">Círculo</option>
+                        <option value="wing">Asa</option>
+                        <option value="square">Quadrado</option>
+                        <option value="drop">Gota</option>
+                    </select>
+                </div>
+                <div id="angle-box" hidden>
+                    <label for="angle">Inclinação <output id="angle-value" for="angle">12°</output></label>
+                    <input type="range" id="angle" min="0" max="30" step="1" value="12" data-unit="°">
+                </div>
+                <div data-scenes="tunnel" hidden>
+                    <label for="wind">Velocidade do ar <output id="wind-value" for="wind">100%</output></label>
+                    <input type="range" id="wind" min="30" max="150" step="10" value="100" data-unit="%">
+                </div>
+                <div>
+                    <label for="force">Força do empurrão <output id="force-value" for="force">100%</output></label>
+                    <input type="range" id="force" min="20" max="200" step="10" value="100" data-unit="%">
+                </div>
+                <div data-scenes="free">
+                    <label for="life">Duração da tinta <output id="life-value" for="life">10 s</output></label>
+                    <input type="range" id="life" min="2" max="20" step="1" value="10" data-unit=" s">
                 </div>
                 <button type="button" class="btn" id="pause">Pausar</button>
-                <button type="button" class="btn btn-outline" id="splash">Soltar um jato</button>
-                <button type="button" class="btn btn-outline" id="clear">Limpar</button>
+                <button type="button" class="btn btn-outline golden" id="finger" aria-pressed="false" hidden>Mexer com o dedo</button>
+                <button type="button" class="btn btn-outline" id="splash" data-scenes="free mix">Soltar um jato</button>
+                <button type="button" class="btn btn-outline" id="clear">Recomeçar</button>
+            </div>
+            <div class="lab-text">
+                <p>
+                    Para calcular o movimento, o quadro é dividido em cerca de 24 mil quadradinhos, ou menos em telas pequenas e aparelhos lentos. O método se chama Stable Fluids e foi publicado por Jos Stam em 1999. Ele mostra bem como um fluido se mexe, mas não serve para projetar uma asa de verdade.
+                    <a href="https://github.com/gustavodasilvamiranda/Portfolio/blob/main/js/lab/fluidos.js">Ver o código</a>.
+                </p>
+                <section class="golden-info" aria-labelledby="fluid-title">
+                    <h2 id="fluid-title">Como funcionam os fluidos</h2>
+                    <p>
+                        Fluido é tudo o que escorre. Água e mel são fluidos, e o ar também: você vive no fundo de um oceano de ar.
+                    </p>
+                    <div class="golden-figures">
+                        <figure class="wide">
+                            <canvas id="fluid-states" role="img" aria-label="Um sólido mantém a forma, um líquido ocupa o fundo do pote e um gás ocupa o pote inteiro"></canvas>
+                            <figcaption><strong>O que é um fluido.</strong> O sólido mantém a forma. O líquido escorre e toma a forma do recipiente. O gás se espalha por todo o espaço. Líquidos e gases são fluidos.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="fluid-pipe" role="img" aria-label="Pontos em um cano que fica estreito no meio: ali eles andam mais rápido"></canvas>
+                            <figcaption><strong>Aperta, acelera.</strong> A mesma quantidade de água passa por todo o cano. No trecho estreito, ela precisa correr mais. É por isso que a água vai mais longe quando você põe o dedo na ponta da mangueira.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="fluid-kinds" role="img" aria-label="Em cima, linhas retas e lentas; embaixo, linhas rápidas que se enrolam"></canvas>
+                            <figcaption><strong>Liso ou bagunçado.</strong> Devagar, o fluido anda em camadas. Rápido, qualquer tremidinha cresce e vira redemoinho. Um fluido grosso, como o mel, segura a bagunça.</figcaption>
+                        </figure>
+                        <figure class="wide">
+                            <canvas id="fluid-wing" role="img" aria-label="O ar passa por uma asa inclinada e sai para baixo, enquanto a asa é empurrada para cima"></canvas>
+                            <figcaption><strong>Como a asa sustenta o avião.</strong> A asa joga ar para baixo, e o ar a empurra para cima. Muita gente aprende que o ar de cima corre para chegar junto com o de baixo, mas não é verdade: ele chega antes.</figcaption>
+                        </figure>
+                        <figure class="wide">
+                            <canvas id="fluid-steps" role="img" aria-label="Três grades: as células empurram, a tinta muda de célula e o excesso sai pelos lados"></canvas>
+                            <figcaption><strong>Como o computador calcula.</strong> O quadro é dividido em quadradinhos, as células. A cada instante, acontecem três coisas: o empurrão muda a velocidade, a corrente leva a tinta, e o que entrou demais em uma célula sai pelos lados.</figcaption>
+                        </figure>
+                    </div>
+                    <h3>Para que serve</h3>
+                    <p>
+                        Contas parecidas ajudam a prever o tempo, a desenhar carros e aviões, a estudar o sangue nas artérias e a criar a fumaça e a água dos filmes. Os redemoinhos do túnel também existem de verdade: eles fazem fios assobiarem com o vento, e as pontes são projetadas para resistir a eles.
+                    </p>
+                    <p>
+                        E ainda há um mistério: ninguém conseguiu provar que as equações dos fluidos sempre funcionam em três dimensões, sem dar um resultado impossível. Esse é um dos sete Problemas do Milênio, e quem resolver ganha 1 milhão de dólares.
+                    </p>
+                    <p id="tries-title"><strong>Teste no quadro:</strong></p>
+                    <div class="golden-actions" role="group" aria-labelledby="tries-title">
+                        <button type="button" class="btn btn-outline" data-try="tunnel ink water circle">Redemoinhos no túnel</button>
+                        <button type="button" class="btn btn-outline" data-try="tunnel speed water wing">O ar em volta da asa</button>
+                        <button type="button" class="btn btn-outline" data-try="tunnel spin water square">Ver o giro</button>
+                        <button type="button" class="btn btn-outline" data-try="tunnel ink honey circle">Túnel de mel</button>
+                        <button type="button" class="btn btn-outline" data-try="smoke ink water">Fumaça</button>
+                    </div>
+                </section>
             </div>
         </div>
 
-        <p>
-            A tela é dividida em cerca de 14 mil células, e cada uma empurra as vizinhas. O método é o Stable Fluids, publicado por Jos Stam em 1999.
-            <a href="https://github.com/gustavodasilvamiranda/Portfolio/blob/main/js/lab/fluidos.js">Ver o código</a>.
-        </p>
         <a class="btn" href="../../../index.html#laboratorio">Voltar ao portfólio</a>
     </main>
 
     <script src="../../../js/som-espaco.js"></script>
     <script src="../../../js/lab/base.js"></script>
+    <script src="../../../js/lab/tinta.js"></script>
     <script src="../../../js/lab/fluidos.js"></script>
+    <script src="../../../js/lab/figuras.js"></script>
+    <script src="../../../js/lab/correntes.js"></script>
 </body>
 </html>

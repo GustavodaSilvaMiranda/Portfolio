@@ -11,7 +11,7 @@ const spaceSound = (function () {
     const FADE_OUT = 0.3;
     const CHORD = [55, 82.5, 110, 165, 220]; // Grave; os dois últimos garantem algo em caixas pequenas
     const CLICKABLE = 'a[href], button, select, summary, [role="button"]';
-    const SILENT = '.love-btn'; // A surpresa fica como está
+    const SILENT = '.love-btn, .key, #sound, #tune, #sound-tries button'; // A surpresa fica como está; os outros já tocam o próprio som
     const SPARKS = [440, 495, 660, 742.5, 880, 990];
 
     let context = null;
