@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jogo da Vida, um autômato celular do laboratório de Gustavo Miranda.">
+    <meta name="theme-color" content="#2b2b2b">
+    <title>Jogo da Vida | Gustavo Miranda</title>
+    <link rel="icon" href="../../../assets/images/Logo/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="page">
+    <header class="page-header">
+        <div class="container">
+            <a href="../../../index.html"><img src="../../../assets/images/Logo/LogoBranco.png" alt="Gustavo Miranda, página inicial"></a>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="lab-nav" aria-label="Experimentos">
+            <ul>
+                <li><a href="gravidade.html">Gravidade</a></li>
+                <li><a href="fluidos.html">Fluidos</a></li>
+                <li><a href="solar.html">Sistema solar</a></li>
+                <li><a href="celulas.html" aria-current="page">Células</a></li>
+                <li><a href="arvore.html">Árvore</a></li>
+                <li><a href="girassol.html">Girassol</a></li>
+                <li><a href="buraco-negro.html">Buraco negro</a></li>
+                <li><a href="som.html">Som</a></li>
+            </ul>
+        </nav>
+
+        <h1>Jogo da Vida</h1>
+        <p>
+            Cada bolinha é uma célula. Ela sobrevive com duas ou três vizinhas, e uma nova nasce onde houver exatamente três. Escolha um padrão e clique ou toque no quadro para colocá-lo ali. Com “Uma célula”, dá para desenhar arrastando o mouse.
+        </p>
+        <noscript><p>Este experimento precisa de JavaScript para funcionar.</p></noscript>
+
+        <div class="lab">
+            <canvas id="space" class="clickable" role="img" aria-label="Grade de células vivas que muda a cada geração"></canvas>
+            <div class="lab-controls">
+                <div>
+                    <label for="pattern">Colocar no quadro</label>
+                    <select id="pattern">
+                        <option value="cell">Uma célula</option>
+                        <option value="glider">Planador</option>
+                        <option value="pulsar">Pulsar</option>
+                        <option value="gun">Canhão de planadores</option>
+                        <option value="pentomino">R-pentominó</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="speed">Gerações por segundo <output id="speed-value" for="speed">12</output></label>
+                    <input type="range" id="speed" min="1" max="30" step="1" value="12" data-unit="">
+                </div>
+                <button type="button" class="btn" id="pause">Pausar</button>
+                <button type="button" class="btn btn-outline" id="random">Sortear</button>
+                <button type="button" class="btn btn-outline" id="clear">Limpar</button>
+                <div>
+                    <p id="generation"></p>
+                    <canvas id="population" class="population" role="img" aria-label="Gráfico com o número de células vivas nas últimas gerações"></canvas>
+                </div>
+            </div>
+            <div class="lab-text">
+                <p>
+                    O Jogo da Vida foi criado pelo matemático John Conway em 1970. As células novas são brancas, ficam mais azuis com a idade e, depois de 60 gerações, douradas. O rastro mostra por onde elas passaram.
+                    <a href="https://github.com/gustavodasilvamiranda/Portfolio/blob/main/js/lab/celulas.js">Ver o código</a>.
+                </p>
+                <section class="golden-info" aria-labelledby="life-title">
+                    <h2 id="life-title">Como funciona o Jogo da Vida</h2>
+                    <p>
+                        É um jogo sem jogadores: você escolhe como ele começa, e o resto acontece sozinho. A cada geração, todas as casas olham ao mesmo tempo para as oito vizinhas e seguem as mesmas regras.
+                    </p>
+                    <div class="golden-figures">
+                        <figure class="wide">
+                            <canvas id="life-rules" role="img" aria-label="Uma célula com até uma vizinha morre, com duas ou três continua viva, com quatro ou mais morre, e uma casa vazia com três vizinhas ganha uma célula"></canvas>
+                            <figcaption><strong>As regras são só estas.</strong> Com poucas vizinhas, a célula morre de solidão. Com muitas, morre de superlotação. E três células em volta de uma casa vazia fazem nascer outra.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="life-glider" role="img" aria-label="Um planador que anda na diagonal, repetindo o mesmo desenho a cada quatro gerações"></canvas>
+                            <figcaption><strong>O planador anda sem se mover.</strong> Nenhuma célula sai do lugar: elas nascem na frente e morrem atrás. A cada 4 gerações, o mesmo desenho reaparece uma casa adiante, na diagonal.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="life-signals" role="img" aria-label="Dois planadores que se encontram e desaparecem"></canvas>
+                            <figcaption><strong>Planadores viram sinais.</strong> Neste encontro, os dois somem. Com encontros como este, dá para montar até as contas básicas que um computador faz.</figcaption>
+                        </figure>
+                    </div>
+                    <h3>Para que serve</h3>
+                    <p>
+                        Apesar do nome, ele não prevê a vida real. A graça está em ver regras muito simples criarem comportamentos que ninguém planejou. Em um espaço sem limites, ele consegue fazer qualquer cálculo que um computador faz.
+                    </p>
+                    <p>
+                        Modelos assim, em que cada casa muda conforme as vizinhas, se chamam autômatos celulares, e este é o mais famoso. Com outras regras, eles ajudam a estudar incêndios, trânsito e epidemias.
+                    </p>
+                    <div class="golden-figures">
+                        <figure class="wide">
+                            <canvas id="life-fire" role="img" aria-label="Fogo que começa à esquerda e se espalha de árvore em árvore por uma floresta"></canvas>
+                            <figcaption><strong>A mesma ideia em uma floresta.</strong> Aqui a regra é outra: uma árvore pega fogo se uma vizinha estiver queimando. As falhas na mata seguram o fogo. Os modelos de verdade somam vento, relevo e tipo de vegetação.</figcaption>
+                        </figure>
+                    </div>
+                    <p>
+                        Uma curiosidade: Conway ofereceu 50 dólares a quem descobrisse se um padrão podia crescer para sempre. Em 1970, Bill Gosper e sua equipe ganharam o prêmio com o canhão de planadores, o mesmo que abre esta página. Já o R-pentominó começa com 5 células e, em um espaço sem limites, só se acalma depois de 1.103 gerações.
+                    </p>
+                    <p id="tries-title"><strong>Teste no quadro:</strong></p>
+                    <div class="golden-actions" role="group" aria-labelledby="tries-title">
+                        <button type="button" class="btn btn-outline" data-pattern="glider">Planador</button>
+                        <button type="button" class="btn btn-outline" data-pattern="pulsar">Pulsar</button>
+                        <button type="button" class="btn btn-outline" data-pattern="gun">Canhão</button>
+                        <button type="button" class="btn btn-outline" data-pattern="pentomino">R-pentominó</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <a class="btn" href="../../../index.html#laboratorio">Voltar ao portfólio</a>
+    </main>
+
+    <script src="../../../js/som-espaco.js"></script>
+    <script src="../../../js/lab/base.js"></script>
+    <script src="../../../js/lab/celulas.js"></script>
+    <script src="../../../js/lab/figuras.js"></script>
+    <script src="../../../js/lab/vida.js"></script>
+</body>
+</html>

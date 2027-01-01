@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ondas sonoras interativas do laboratório de Gustavo Miranda.">
+    <meta name="theme-color" content="#2b2b2b">
+    <title>Ondas sonoras | Gustavo Miranda</title>
+    <link rel="icon" href="../../../assets/images/Logo/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="page">
+    <header class="page-header">
+        <div class="container">
+            <a href="../../../index.html"><img src="../../../assets/images/Logo/LogoBranco.png" alt="Gustavo Miranda, página inicial"></a>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="lab-nav" aria-label="Experimentos">
+            <ul>
+                <li><a href="gravidade.html">Gravidade</a></li>
+                <li><a href="fluidos.html">Fluidos</a></li>
+                <li><a href="solar.html">Sistema solar</a></li>
+                <li><a href="celulas.html">Células</a></li>
+                <li><a href="arvore.html">Árvore</a></li>
+                <li><a href="girassol.html">Girassol</a></li>
+                <li><a href="buraco-negro.html">Buraco negro</a></li>
+                <li><a href="som.html" aria-current="page">Som</a></li>
+            </ul>
+        </nav>
+
+        <h1>Ondas sonoras</h1>
+        <p>
+            Som é o ar vibrando. Toque o piano com o mouse, com o dedo ou com o teclado do computador (A, S, D, F e assim por diante) e veja o que acontece com o ar. O som sai na hora, então confira antes o volume do aparelho.
+        </p>
+        <noscript><p>Este experimento precisa de JavaScript para funcionar.</p></noscript>
+
+        <div class="lab">
+            <div class="lab-stage" id="stage">
+                <canvas id="space" role="img" aria-label="A onda do som, o ar que se junta e se espalha, e as ondas simples que formam o som"></canvas>
+                <div class="piano" id="piano" role="group" aria-label="Piano" data-modes="play"></div>
+                <div data-modes="build" hidden>
+                    <div class="bars" id="bars" role="group" aria-label="Força de cada onda simples"></div>
+                    <div class="golden-actions" role="group" aria-label="Timbres prontos">
+                        <button type="button" class="btn btn-outline" data-preset="flute">Flauta</button>
+                        <button type="button" class="btn btn-outline" data-preset="organ">Órgão</button>
+                        <button type="button" class="btn btn-outline" data-preset="clarinet">Clarinete</button>
+                        <button type="button" class="btn btn-outline" data-preset="square">Quase quadrada</button>
+                        <button type="button" class="btn btn-outline" data-preset="single">Uma onda só</button>
+                    </div>
+                </div>
+            </div>
+            <div class="lab-controls">
+                <div>
+                    <label for="mode">Modo</label>
+                    <select id="mode">
+                        <option value="play">Tocar</option>
+                        <option value="build">Montar um som</option>
+                        <option value="combine">Combinar notas</option>
+                    </select>
+                </div>
+                <div data-modes="combine" hidden>
+                    <label for="interval">Segunda nota</label>
+                    <select id="interval">
+                        <option value="beat">Quase igual</option>
+                        <option value="octave">Oitava</option>
+                        <option value="fifth">Quinta</option>
+                        <option value="third">Terça maior</option>
+                        <option value="tritone">Trítono</option>
+                        <option value="semitone">Semitom</option>
+                    </select>
+                </div>
+                <div data-modes="play combine">
+                    <label for="wave">Timbre</label>
+                    <select id="wave">
+                        <option value="full">Suave e cheio</option>
+                        <option value="triangle">Triangular</option>
+                        <option value="sine">Senoidal</option>
+                        <option value="square">Quadrada</option>
+                        <option value="sawtooth">Dente de serra</option>
+                        <option value="custom">O que você montou</option>
+                    </select>
+                </div>
+                <div data-modes="build combine" hidden>
+                    <label for="frequency">Frequência <output id="frequency-value" for="frequency">220 Hz</output></label>
+                    <input type="range" id="frequency" min="110" max="880" step="10" value="220" data-unit=" Hz">
+                </div>
+                <div id="gap-box" hidden>
+                    <label for="gap">Diferença <output id="gap-value" for="gap">2 Hz</output></label>
+                    <input type="range" id="gap" min="0" max="10" step="1" value="2" data-unit=" Hz">
+                </div>
+                <div>
+                    <label for="volume">Volume <output id="volume-value" for="volume">30%</output></label>
+                    <input type="range" id="volume" min="0" max="100" step="5" value="30" data-unit="%">
+                </div>
+                <button type="button" class="btn" id="sound" data-modes="build combine" hidden>Ligar o som</button>
+                <button type="button" class="btn" id="tune" data-modes="play">Ouvir uma melodia</button>
+                <button type="button" class="btn btn-outline" id="pause">Pausar</button>
+                <p id="note" role="status"></p>
+            </div>
+            <div class="lab-text">
+                <p>
+                    O desenho está em câmera muito lenta: uma nota de 440 Hz vibra 440 vezes por segundo. O movimento do ar também está exagerado, para dar para ver.
+                    <a href="https://github.com/gustavodasilvamiranda/Portfolio/blob/main/js/lab/som.js">Ver o código</a>.
+                </p>
+                <section class="golden-info" aria-labelledby="sound-title">
+                    <h2 id="sound-title">Como funciona o som</h2>
+                    <p>
+                        Quando algo vibra, empurra o ar que está em volta. Esse ar empurra o ar vizinho, e assim por diante, até chegar ao seu ouvido. A linha ondulada é só um gráfico: ela mostra onde o ar está mais apertado e onde está mais solto.
+                    </p>
+                    <div class="golden-figures">
+                        <figure class="wide">
+                            <canvas id="sound-air" role="img" aria-label="Pontinhos de ar que vão e voltam no lugar enquanto as regiões apertadas avançam"></canvas>
+                            <figcaption><strong>O ar não viaja com o som.</strong> Cada pontinho vai e volta quase no mesmo lugar (dourado). O que atravessa o quadro é o empurrão (azul).</figcaption>
+                        </figure>
+                        <figure class="wide">
+                            <canvas id="sound-kinds" role="img" aria-label="Quatro ondas: o som grave tem poucas voltas, e o agudo, muitas; o fraco tem ondas baixas, e o forte, altas"></canvas>
+                            <figcaption><strong>Grave ou agudo, fraco ou forte.</strong> Vibrar mais vezes por segundo deixa o som agudo. Vibrar com mais força deixa o som alto. São coisas separadas.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="sound-sum" role="img" aria-label="Ondas simples somadas uma a uma até formar uma onda quadrada"></canvas>
+                            <figcaption><strong>Todo som que se repete é uma soma.</strong> Aqui, ondas simples entram uma a uma, e o resultado fica cada vez mais quadrado. Essa é a ideia de Fourier, e ela explica o timbre: a mesma nota soa diferente em cada instrumento porque a mistura muda.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="sound-pairs" role="img" aria-label="Pares de ondas: na oitava e na quinta elas se encontram várias vezes, no semitom só no começo"></canvas>
+                            <figcaption><strong>Por que algumas notas combinam.</strong> Os pontos mostram onde as duas ondas recomeçam juntas. Na oitava e na quinta, isso acontece toda hora. No semitom, demora. O costume e a cultura também pesam no que soa bem.</figcaption>
+                        </figure>
+                    </div>
+                    <h3>Para que serve</h3>
+                    <div class="golden-figures">
+                        <figure class="wide">
+                            <canvas id="sound-cancel" role="img" aria-label="Um ruído somado à mesma onda invertida resulta em uma linha reta, sem som"></canvas>
+                            <figcaption><strong>Cancelamento de ruído.</strong> O fone capta o ruído de fora e toca a mesma onda de cabeça para baixo. Uma empurra o ar enquanto a outra puxa, e o ruído diminui. Na prática, funciona melhor com sons graves e constantes, como o de um avião.</figcaption>
+                        </figure>
+                    </div>
+                    <p>
+                        Separar um som em ondas simples tem muitos usos. É assim que o MP3 descarta o que o ouvido mal percebe, para o arquivo ficar menor, e que alguns aplicativos descobrem o nome de uma música ouvindo só um trecho. Já o ultrassom usa vibrações agudas demais para o nosso ouvido e forma a imagem a partir dos ecos.
+                    </p>
+                    <p id="tries-title"><strong>Teste no quadro</strong> (estes botões tocam som):</p>
+                    <div class="golden-actions" id="sound-tries" role="group" aria-labelledby="tries-title">
+                        <button type="button" class="btn btn-outline" data-try="tune">Ouvir uma melodia</button>
+                        <button type="button" class="btn btn-outline" data-try="clarinet">Ouvir o clarinete</button>
+                        <button type="button" class="btn btn-outline" data-try="fifth">Ouvir a quinta</button>
+                        <button type="button" class="btn btn-outline" data-try="beat">Ouvir o batimento</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <a class="btn" href="../../../index.html#laboratorio">Voltar ao portfólio</a>
+    </main>
+
+    <script src="../../../js/som-espaco.js"></script>
+    <script src="../../../js/lab/base.js"></script>
+    <script src="../../../js/lab/som.js"></script>
+    <script src="../../../js/lab/figuras.js"></script>
+    <script src="../../../js/lab/ondas.js"></script>
+</body>
+</html>

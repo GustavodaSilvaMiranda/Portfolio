@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simulador de gravidade 2D do laboratório de Gustavo Miranda.">
+    <meta name="theme-color" content="#2b2b2b">
+    <title>Gravidade 2D | Gustavo Miranda</title>
+    <link rel="icon" href="../../../assets/images/Logo/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="page">
+    <header class="page-header">
+        <div class="container">
+            <a href="../../../index.html"><img src="../../../assets/images/Logo/LogoBranco.png" alt="Gustavo Miranda, página inicial"></a>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="lab-nav" aria-label="Experimentos">
+            <ul>
+                <li><a href="gravidade.html" aria-current="page">Gravidade</a></li>
+                <li><a href="fluidos.html">Fluidos</a></li>
+                <li><a href="solar.html">Sistema solar</a></li>
+                <li><a href="celulas.html">Células</a></li>
+                <li><a href="arvore.html">Árvore</a></li>
+                <li><a href="girassol.html">Girassol</a></li>
+                <li><a href="buraco-negro.html">Buraco negro</a></li>
+                <li><a href="som.html">Som</a></li>
+            </ul>
+        </nav>
+
+        <h1>Gravidade 2D</h1>
+        <p>
+            Tudo aqui se atrai, e quem se encosta vira um só. Clique ou toque no espaço para criar um objeto em órbita. Para lançar, puxe para trás e solte, como em um estilingue: a linha dourada mostra por onde ele vai passar. No celular, ligue antes o botão “Lançar com o dedo”.
+        </p>
+        <noscript><p>Este experimento precisa de JavaScript para funcionar.</p></noscript>
+
+        <div class="lab">
+            <canvas id="space" class="clickable" role="img" aria-label="Estrelas, planetas e asteroides que se atraem"></canvas>
+            <div class="lab-controls">
+                <div>
+                    <label for="scene">Cena</label>
+                    <select id="scene">
+                        <option value="planets">Sistema planetário</option>
+                        <option value="stars">Duas estrelas</option>
+                        <option value="cloud">Nuvem em colapso</option>
+                        <option value="eight">Três corpos em oito</option>
+                        <option value="sling">Estilingue</option>
+                        <option value="chaos">Caos</option>
+                    </select>
+                </div>
+                <div data-create>
+                    <label for="kind">Criar</label>
+                    <select id="kind">
+                        <option value="asteroid">Asteroide</option>
+                        <option value="planet" selected>Planeta</option>
+                        <option value="giant">Planeta gigante</option>
+                        <option value="star">Estrela</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="attraction">Força da gravidade <output id="attraction-value" for="attraction">100%</output></label>
+                    <input type="range" id="attraction" min="0" max="200" step="10" value="100" data-unit="%">
+                </div>
+                <div>
+                    <label for="speed">Velocidade <output id="speed-value" for="speed">100%</output></label>
+                    <input type="range" id="speed" min="20" max="300" step="10" value="100" data-unit="%">
+                </div>
+                <button type="button" class="btn" id="pause">Pausar</button>
+                <button type="button" class="btn btn-outline golden" id="grid" aria-pressed="true">Malha do espaço</button>
+                <button type="button" class="btn btn-outline golden" id="arrows" aria-pressed="false">Setas</button>
+                <button type="button" class="btn btn-outline golden" id="launch" aria-pressed="false" hidden>Lançar com o dedo</button>
+                <button type="button" class="btn btn-outline" id="add" data-create>Criar em um lugar sorteado</button>
+                <button type="button" class="btn btn-outline" id="reset">Reiniciar</button>
+                <p id="count"></p>
+            </div>
+            <div class="lab-text">
+                <p>
+                    Os objetos se atraem como Newton descreveu. Quando dois colidem, viram um só, com a massa dos dois somada. Já as massas, os tamanhos e o tempo foram escolhidos para caber na tela e não são os de astros reais.
+                    <a href="https://github.com/gustavodasilvamiranda/Portfolio/blob/main/js/lab/gravidade.js">Ver o código</a>.
+                </p>
+                <section class="golden-info" aria-labelledby="gravity-title">
+                    <h2 id="gravity-title">Como funciona a gravidade</h2>
+                    <p>
+                        Tudo o que tem massa atrai tudo o que também tem massa. A malha do quadro é só um jeito de enxergar isso: ela se aperta mais onde há mais massa.
+                    </p>
+                    <div class="golden-figures">
+                        <figure class="wide">
+                            <canvas id="gravity-cannon" role="img" aria-label="Um canhão no alto da Terra: os tiros lentos caem, um dá a volta e o mais rápido escapa"></canvas>
+                            <figcaption><strong>Orbitar é cair sem parar.</strong> Newton imaginou um canhão no alto de uma montanha. O tiro fraco cai. Com mais velocidade, a bala continua caindo, mas a Terra faz a curva embaixo dela, e ela dá a volta. Com mais ainda, vai embora.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="gravity-distance" role="img" aria-label="Três planetas a distâncias 1, 2 e 3, com setas de força cada vez menores"></canvas>
+                            <figcaption><strong>O dobro da distância, um quarto da força.</strong> Três vezes mais longe, um nono. A força cai rápido, mas nunca chega a zero.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="gravity-apple" role="img" aria-label="A Terra e uma maçã com setas do mesmo tamanho; só a maçã se move"></canvas>
+                            <figcaption><strong>A Terra também cai na direção da maçã.</strong> As duas se puxam com a mesma força. Só que a Terra tem tanta massa que se move muito menos que o tamanho de um átomo.</figcaption>
+                        </figure>
+                        <figure class="wide">
+                            <canvas id="gravity-kepler" role="img" aria-label="Um planeta em órbita oval, com duas áreas iguais: uma larga e curta perto da estrela, outra fina e comprida longe dela"></canvas>
+                            <figcaption><strong>Mais perto, mais rápido.</strong> As duas áreas pintadas têm o mesmo tamanho e levam o mesmo tempo. Perto da estrela, o planeta percorre um caminho bem maior nesse tempo. Kepler percebeu isso antes de Newton explicar o motivo.</figcaption>
+                        </figure>
+                    </div>
+                    <h3>Para que serve</h3>
+                    <div class="golden-figures">
+                        <figure>
+                            <canvas id="gravity-tides" role="img" aria-label="A Lua gira em volta da Terra, e o mar sobe dos dois lados"></canvas>
+                            <figcaption><strong>As marés.</strong> A Lua puxa mais o lado da Terra que está perto dela e menos o lado oposto. Essa diferença estica o mar nos dois lados. O desenho exagera o efeito, e o Sol também participa.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="gravity-float" role="img" aria-label="Uma nave e um astronauta caindo juntos em volta da Terra"></canvas>
+                            <figcaption><strong>Por que os astronautas flutuam.</strong> Não é falta de gravidade: na altura da estação espacial, ela ainda tem cerca de 90% da força daqui. Eles flutuam porque caem junto com a nave.</figcaption>
+                        </figure>
+                    </div>
+                    <p>
+                        Essas contas levaram à descoberta de Netuno em 1846: algo ainda desconhecido puxava Urano, e o planeta estava bem perto de onde os cálculos indicavam. As sondas Voyager ganharam velocidade passando perto dos planetas, como na cena do estilingue. E muitos planetas de outras estrelas foram descobertos porque fazem a própria estrela balançar de leve.
+                    </p>
+                    <p id="tries-title"><strong>Teste no quadro:</strong></p>
+                    <div class="golden-actions" role="group" aria-labelledby="tries-title">
+                        <button type="button" class="btn btn-outline" data-scene="planets" data-arrows>Ver as setas</button>
+                        <button type="button" class="btn btn-outline" data-scene="eight">Três corpos em oito</button>
+                        <button type="button" class="btn btn-outline" data-scene="sling">Estilingue</button>
+                        <button type="button" class="btn btn-outline" data-scene="chaos">Caos</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <a class="btn" href="../../../index.html#laboratorio">Voltar ao portfólio</a>
+    </main>
+
+    <script src="../../../js/som-espaco.js"></script>
+    <script src="../../../js/lab/base.js"></script>
+    <script src="../../../js/lab/gravidade.js"></script>
+    <script src="../../../js/lab/figuras.js"></script>
+    <script src="../../../js/lab/orbitas.js"></script>
+</body>
+</html>

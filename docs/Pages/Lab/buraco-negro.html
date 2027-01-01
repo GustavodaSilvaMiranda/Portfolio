@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Buraco negro interativo do laboratório de Gustavo Miranda.">
+    <meta name="theme-color" content="#2b2b2b">
+    <title>Buraco negro | Gustavo Miranda</title>
+    <link rel="icon" href="../../../assets/images/Logo/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body class="page">
+    <header class="page-header">
+        <div class="container">
+            <a href="../../../index.html"><img src="../../../assets/images/Logo/LogoBranco.png" alt="Gustavo Miranda, página inicial"></a>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="lab-nav" aria-label="Experimentos">
+            <ul>
+                <li><a href="gravidade.html">Gravidade</a></li>
+                <li><a href="fluidos.html">Fluidos</a></li>
+                <li><a href="solar.html">Sistema solar</a></li>
+                <li><a href="celulas.html">Células</a></li>
+                <li><a href="arvore.html">Árvore</a></li>
+                <li><a href="girassol.html">Girassol</a></li>
+                <li><a href="buraco-negro.html" aria-current="page">Buraco negro</a></li>
+                <li><a href="som.html">Som</a></li>
+            </ul>
+        </nav>
+
+        <h1>Buraco negro</h1>
+        <p>
+            A gravidade é tão forte que curva a própria luz. No modo “Telescópio”, arraste o buraco negro, ou toque em um lugar, e veja a grade do fundo se curvar. No modo “Raios de luz”, clique ou toque para soltar um clarão.
+        </p>
+        <noscript><p>Este experimento precisa de JavaScript para funcionar.</p></noscript>
+
+        <div class="lab">
+            <canvas id="space" class="clickable" role="img" aria-label="Buraco negro que curva a luz em volta dele"></canvas>
+            <div class="lab-controls">
+                <div>
+                    <label for="mode">Modo</label>
+                    <select id="mode">
+                        <option value="telescope">Telescópio</option>
+                        <option value="rays">Raios de luz</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="size">Tamanho <output id="size-value" for="size">45</output></label>
+                    <input type="range" id="size" min="20" max="80" step="5" value="45" data-unit="">
+                </div>
+                <div data-mode="telescope">
+                    <label for="tilt">Inclinação da vista <output id="tilt-value" for="tilt">80°</output></label>
+                    <input type="range" id="tilt" min="0" max="88" step="1" value="80" data-unit="°">
+                </div>
+                <div data-mode="rays" hidden>
+                    <label for="rays">Raios por onda <output id="rays-value" for="rays">24</output></label>
+                    <input type="range" id="rays" min="4" max="40" step="2" value="24" data-unit="">
+                </div>
+                <div data-mode="rays" hidden>
+                    <label for="aim">Altura da mira <output id="aim-value" for="aim">3</output></label>
+                    <input type="range" id="aim" min="2" max="4" step="0.002" value="3" data-unit="">
+                </div>
+                <button type="button" class="btn" id="pause">Pausar</button>
+                <button type="button" class="btn btn-outline golden" id="names" data-mode="telescope" aria-pressed="true">Mostrar nomes</button>
+                <button type="button" class="btn btn-outline" id="shoot" data-mode="rays" hidden>Soltar um raio</button>
+                <button type="button" class="btn btn-outline" id="flash" data-mode="rays" hidden>Soltar um clarão</button>
+                <button type="button" class="btn btn-outline" id="reset">Reiniciar</button>
+                <p id="aim-result" role="status"></p>
+                <p id="count" data-mode="rays" hidden></p>
+            </div>
+            <div class="lab-text">
+                <p>
+                    No modo “Telescópio”, o dourado é a parte da frente do disco de gás, e o azul é a de trás. A mancha escura no meio é a sombra: dali, nenhuma luz chega até nós. No modo “Raios de luz”, os raios azuis escapam, os dourados escapam por pouco, depois de uma curva fechada, e os vermelhos caem. Na linha tracejada, a luz consegue dar voltas no buraco negro. As curvas seguem a teoria da relatividade de Einstein, para um buraco negro que não gira.
+                    <a href="https://github.com/gustavodasilvamiranda/Portfolio/blob/main/js/lab/buraco-negro.js">Ver o código</a>.
+                </p>
+                <section class="golden-info" aria-labelledby="hole-title">
+                    <h2 id="hole-title">Como funciona um buraco negro</h2>
+                    <p>
+                        Um buraco negro é muita matéria espremida em um espaço minúsculo. Em volta dele há um limite, chamado horizonte. Não é uma superfície em que dê para pisar: é o ponto sem volta. Quem passa dali não sai mais, nem a luz.
+                    </p>
+                    <div class="golden-figures">
+                        <figure class="wide">
+                            <canvas id="hole-escape" role="img" aria-label="Quatro clarões cada vez mais perto do horizonte. De 40 raios, escapam 30, depois 20, depois 8, e no horizonte nenhum"></canvas>
+                            <figcaption><strong>Por que nem a luz escapa.</strong> Cada clarão solta 40 raios para todos os lados. Quanto mais perto do horizonte, mais raios fazem a curva e caem (vermelho). No horizonte, não sobra nenhum.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="hole-over" role="img" aria-label="Luz que sai de trás do buraco negro, passa por cima dele e chega ao olho"></canvas>
+                            <figcaption><strong>Por que vemos o disco por cima.</strong> O disco é quase plano. Mas a luz da parte de trás faz a curva por cima do buraco, e o olho acha que ela veio em linha reta: a parte de trás parece levantada.</figcaption>
+                        </figure>
+                        <figure>
+                            <canvas id="hole-clocks" role="img" aria-label="Dois relógios: enquanto passam 12 horas longe do buraco negro, passam 6 horas perto dele"></canvas>
+                            <figcaption><strong>Perto dele, o tempo passa mais devagar.</strong> Um relógio parado a um terço de raio acima do horizonte anda na metade da velocidade de outro que está bem longe.</figcaption>
+                        </figure>
+                        <figure class="wide">
+                            <canvas id="hole-sizes" role="img" aria-label="A Terra encolhida até 1,8 centímetro, menor que uma moeda de 1 real, e o Sol até 6 quilômetros, menos da metade da ponte Rio-Niterói"></canvas>
+                            <figcaption><strong>Qual seria o tamanho dele.</strong> Para virar um buraco negro, a Terra inteira precisaria caber em 1,8 cm, e o Sol, em cerca de 6 km. As comparações da figura estão em escala.</figcaption>
+                        </figure>
+                    </div>
+                    <h3>O lado mais brilhante</h3>
+                    <p>
+                        Perto do buraco, o gás chega a girar com metade da velocidade da luz. O lado que vem na nossa direção parece mais brilhante, e o que se afasta, mais escuro. Visto de cima, com inclinação zero, a diferença some.
+                    </p>
+                    <h3>Ele suga tudo?</h3>
+                    <p>
+                        Não. De longe, a gravidade depende só da massa. Se o Sol virasse um buraco negro com a mesma massa, a Terra continuaria na mesma órbita, só que no escuro.
+                    </p>
+                    <h3>Para que serve estudar isso</h3>
+                    <p>
+                        Eles são o teste mais difícil que existe para as ideias de Einstein. Em 2015, a colisão de dois deles permitiu detectar pela primeira vez as ondas gravitacionais, que são tremores no próprio espaço. Em 2019, foi divulgada a primeira imagem da sombra de um deles, o da galáxia M87.
+                    </p>
+                    <p>
+                        A mesma teoria está no seu bolso: os relógios dos satélites de GPS adiantam cerca de 38 milionésimos de segundo por dia em relação aos do chão. Sem essa correção, o erro de posição aumentaria vários quilômetros por dia.
+                    </p>
+                    <p id="tries-title"><strong>Teste no quadro:</strong></p>
+                    <div class="golden-actions" role="group" aria-labelledby="tries-title">
+                        <button type="button" class="btn btn-outline" data-try="side">Ver de lado</button>
+                        <button type="button" class="btn btn-outline" data-try="top">Ver de cima</button>
+                        <button type="button" class="btn btn-outline" data-try="aim">Mirar um raio</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <a class="btn" href="../../../index.html#laboratorio">Voltar ao portfólio</a>
+    </main>
+
+    <script src="../../../js/som-espaco.js"></script>
+    <script src="../../../js/lab/base.js"></script>
+    <script src="../../../js/lab/telescopio.js"></script>
+    <script src="../../../js/lab/buraco-negro.js"></script>
+    <script src="../../../js/lab/figuras.js"></script>
+    <script src="../../../js/lab/relatividade.js"></script>
+</body>
+</html>

@@ -53,6 +53,11 @@ a {
     overflow-wrap: anywhere;
 }
 
+/* Sem isto, o display dos botões venceria o atributo hidden */
+[hidden] {
+    display: none !important;
+}
+
 :focus-visible {
     outline: 3px solid var(--text);
     outline-offset: 3px;
@@ -114,6 +119,7 @@ a {
     min-height: 100vh;
     min-height: 100svh;
     overflow: hidden;
+    touch-action: manipulation; /* Dois toques criam a onda, em vez de dar zoom */
 }
 
 #canvas1 {
@@ -144,6 +150,9 @@ a {
     position: relative;
     z-index: 1;
 }
+.nav {
+    z-index: 2; /* O menu aberto no celular passa por cima do nome */
+}
 
 .nav {
     padding-top: 20px; /* Alinha o menu com o coração */
@@ -163,19 +172,52 @@ a {
     color: var(--text);
     text-decoration: none;
 }
-@media (max-width: 359.98px) {
-    /* Telas bem estreitas: o menu não pode encostar no coração */
-    .nav ul {
-        gap: 0;
-        margin-left: -8px;
-    }
-    .nav a {
-        padding: 0 8px;
-    }
-}
 .nav a:hover {
     color: var(--accent);
     text-decoration: underline;
+}
+
+.menu-button {
+    display: none;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 2px solid var(--accent);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    transition: border-radius 0.3s ease, box-shadow 0.3s ease;
+}
+.menu-button:hover,
+.menu-button[aria-expanded="true"] {
+    border-radius: var(--round);
+    box-shadow: var(--glow);
+}
+@media (max-width: 759.98px) {
+    /* Sem JavaScript não há botão: os links quebram em linhas, longe do coração */
+    .nav ul {
+        flex-wrap: wrap;
+        margin-right: 48px;
+    }
+    .nav.collapsible .menu-button {
+        display: block;
+    }
+    .nav.collapsible ul {
+        display: none;
+    }
+    .nav.collapsible.open ul {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: var(--gutter);
+        display: block;
+        min-width: 200px;
+        margin: 0;
+        padding: 8px;
+        border: 1px solid var(--field-line);
+        border-radius: var(--round);
+        background: var(--surface);
+    }
 }
 
 .hero {
@@ -210,6 +252,97 @@ a {
 .hero .btn {
     margin-top: 32px;
     text-shadow: none;
+}
+
+/* Criado por js/som-espaco.js. Fica no canto em toda a navegação */
+.sound-button {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--field-line);
+    border-radius: var(--round);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: opacity 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.sound-button svg {
+    flex: none;
+}
+.sound-button span {
+    max-width: 130px;
+    padding: 0 4px 0 10px;
+    overflow: hidden;
+    transition: max-width 0.3s ease, padding 0.3s ease;
+}
+.sound-button:hover {
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+}
+/* Ligado, encolhe e fica apagado para não atrapalhar. Volta com o mouse ou com Tab */
+.sound-button.playing {
+    border-color: var(--accent);
+    opacity: 0.35;
+}
+.sound-button.playing svg {
+    color: var(--accent);
+}
+.sound-button.playing:not(:hover, :focus-visible) span {
+    max-width: 0;
+    padding: 0;
+}
+.sound-button.playing:hover,
+.sound-button.playing:focus-visible {
+    opacity: 1;
+}
+.sound-button:not(.playing) .sound-waves,
+.sound-button.playing .sound-off {
+    display: none;
+}
+/* Em telas estreitas ou de toque, sempre só o ícone */
+@media (max-width: 759.98px), (hover: none) {
+    .sound-button span {
+        display: none;
+    }
+    .sound-button.playing,
+    .sound-button.playing:hover {
+        opacity: 0.5;
+    }
+}
+/* No fim da página, sobra espaço para o botão não cobrir links */
+.js .footer {
+    padding-bottom: 80px;
+}
+
+/* Quase invisível de propósito: aparece com o mouse ou com Tab */
+.terminal-button {
+    position: absolute;
+    top: 19px;
+    right: 72px; /* Ao lado do coração */
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 1rem;
+    opacity: 0.2;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+.terminal-button:hover,
+.terminal-button:focus-visible {
+    opacity: 1;
 }
 
 /* Cursor da digitação do nome: sai quando o nome termina */
@@ -248,6 +381,9 @@ a {
     max-width: 60ch;
     font-size: 1.1875rem;
 }
+.section-text + .section-text {
+    margin-top: 16px;
+}
 
 @media (min-width: 800px) {
     .section {
@@ -273,19 +409,313 @@ a {
     transform: none;
 }
 
+/* Etiqueta dos textos provisórios */
+.tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1px dashed var(--field-line);
+    color: var(--muted);
+    font-size: 0.9375rem;
+    font-weight: 400;
+}
+
+/* ==================== HABILIDADES ==================== */
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 32px 24px;
+    margin-top: 24px;
+}
+.skill-group .stack {
+    margin-top: 8px;
+    font-size: 1.0625rem;
+}
+
+/* ==================== CONSTELAÇÃO ==================== */
+/* Em telas estreitas fica só a lista */
+.constellation,
+.skills-toggle {
+    display: none;
+}
+@media (min-width: 800px) {
+    .has-constellation .skills-toggle {
+        display: inline-flex;
+        margin-top: 24px;
+    }
+    .has-constellation:not(.show-list) .constellation {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 272px;
+        gap: 24px;
+        margin-top: 24px;
+    }
+    .has-constellation:not(.show-list) .skills {
+        display: none;
+    }
+}
+.sky {
+    position: relative;
+    height: 500px;
+    border: 1px solid var(--line);
+    background: radial-gradient(#333, var(--bg) 75%);
+}
+.sky svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.sky line {
+    stroke: #5b9bd5;
+    stroke-opacity: 0.35;
+    stroke-width: 1;
+    transition: stroke-opacity 0.2s ease;
+}
+.sky line.on {
+    stroke: var(--accent);
+    stroke-opacity: 1;
+    stroke-width: 2;
+}
+.star {
+    position: absolute;
+    top: -24px; /* O centro do ponto fica na posição do nó */
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 56px;
+    padding: 15px 6px 4px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.3;
+    white-space: nowrap;
+    text-shadow: 0 0 4px var(--bg), 0 0 4px var(--bg);
+    cursor: pointer;
+}
+.star::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border: 2px solid #5b9bd5;
+    border-radius: 50%;
+    background: #24435f;
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.star.near,
+.star.on {
+    color: var(--text);
+}
+.star.near::before {
+    border-color: var(--accent);
+}
+.star.on::before {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: var(--glow);
+    transform: scale(1.3);
+}
+.star[aria-pressed="true"] {
+    color: var(--accent);
+    font-weight: 700;
+}
+.star-panel {
+    padding: 24px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+.star-panel h3 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+.star-panel h4 {
+    margin: 24px 0 0;
+    font-size: 1.0625rem;
+}
+.star-panel p {
+    margin-top: 6px;
+    color: var(--muted);
+}
+.star-panel .star-group {
+    margin-top: 2px;
+    color: var(--accent);
+}
+.star-project {
+    display: block;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+/* ==================== EXPERIÊNCIA ==================== */
+.timeline {
+    /* No celular, o mais recente fica em cima; no HTML, a ordem é do mais antigo ao mais novo */
+    display: flex;
+    flex-direction: column-reverse;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.timeline > li {
+    position: relative;
+    padding: 0 0 40px 32px;
+}
+.timeline > li:first-child {
+    padding-bottom: 0;
+}
+/* Linha e ponto, como a rede de partículas do topo */
+.timeline > li::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    bottom: -14px;
+    left: 6px;
+    width: 2px;
+    background: var(--line);
+}
+.timeline > li:first-child::before {
+    display: none;
+}
+.timeline > li::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.timeline p {
+    max-width: 60ch;
+    margin-top: 8px;
+    color: var(--muted);
+}
+.timeline .timeline-date {
+    margin-top: 0;
+    color: var(--accent);
+}
+.timeline .timeline-place {
+    margin-top: 2px;
+    color: var(--text);
+}
+.timeline .tag {
+    margin-left: 8px;
+}
+.timeline summary {
+    display: inline-block;
+    min-height: 44px;
+    padding: 8px 0;
+    color: var(--accent);
+    cursor: pointer;
+    list-style: none;
+}
+.timeline summary::-webkit-details-marker {
+    display: none;
+}
+.timeline summary::after {
+    content: "+";
+    display: inline-block;
+    margin-left: 8px;
+    font-weight: 700;
+    transition: transform 0.2s ease;
+}
+.timeline [open] summary::after {
+    transform: rotate(45deg);
+}
+.timeline [open] .more,
+.timeline details:not([open]) .less {
+    display: none;
+}
+.timeline summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.timeline details ul {
+    max-width: 60ch;
+    margin: 4px 0 0;
+    padding-left: 20px;
+    color: var(--muted);
+}
+.timeline details li {
+    padding: 0 0 8px 4px;
+}
+/* O marco aberto acende, como na constelação */
+.timeline > li::after {
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.timeline > li:has([open])::after {
+    box-shadow: var(--glow);
+    transform: scale(1.3);
+}
+.timeline > li:has([open])::before {
+    background: var(--accent);
+}
+
+/* Em telas largas, os marcos ficam lado a lado, ligados por uma linha */
+@media (min-width: 760px) {
+    .timeline {
+        display: grid;
+        grid-auto-columns: minmax(210px, 1fr);
+        grid-auto-flow: column;
+        gap: 32px;
+        align-items: start;
+        overflow-x: auto; /* Com muitos marcos, rola para o lado */
+        /* Folga para o brilho do ponto aberto não ser cortado, sem mudar o alinhamento */
+        margin: -12px;
+        padding: 18px 12px 12px;
+    }
+    .timeline > li,
+    .timeline > li:first-child {
+        padding: 36px 0 0;
+    }
+    .timeline > li:first-child::before {
+        display: block;
+    }
+    .timeline > li:last-child::before {
+        display: none;
+    }
+    .timeline > li::before {
+        top: 13px;
+        right: -32px; /* Vai até o próximo ponto, passando pelo espaço entre os marcos */
+        bottom: auto;
+        left: 14px;
+        width: auto;
+        height: 2px;
+    }
+    .timeline > li::after {
+        top: 7px;
+    }
+}
+
 /* ==================== PROJETOS ==================== */
+/* A constelação, a linha do tempo e os cards usam a largura toda, com o título em cima */
+#habilidades,
+#experiencia,
+#projetos,
+#laboratorio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+}
 .soon {
     padding: 40px 24px;
     border: 1px dashed var(--field-line);
     color: var(--muted);
     text-align: center;
 }
-
 .projects {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 24px;
-    perspective: 1000px;
 }
 .card {
     overflow: hidden;
@@ -293,10 +723,12 @@ a {
     background: var(--surface);
     transition: transform 0.4s ease, border-radius 0.3s ease, box-shadow 0.4s ease;
 }
-.card:hover {
-    border-radius: var(--round);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
-    transform: translateY(-8px) rotateX(3deg);
+/* Só com mouse: no toque, o card ficaria preso nesse estado */
+@media (hover: hover) {
+    .card:hover {
+        border-radius: var(--round);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    }
 }
 .card img {
     width: 100%;
@@ -309,6 +741,191 @@ a {
 .card-body p {
     margin-top: 8px;
     color: var(--muted);
+}
+
+.project {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+/* Inclinação e luz que seguem o mouse (as variáveis vêm de js/projetos.js) */
+.project.tilting {
+    transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transition-duration: 0.15s, 0.3s, 0.4s;
+}
+.project::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(320px circle at var(--light-x, 50%) var(--light-y, 50%), rgba(143, 193, 238, 0.2), transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+.project.tilting::after {
+    opacity: 1;
+}
+.project .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.card-thumb {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    background: radial-gradient(#4a4a4a, #2b2b2b);
+    color: var(--muted);
+}
+.card-body .tag {
+    margin: 0 0 12px;
+}
+.stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--accent);
+    font-size: 1rem;
+}
+.project-details h4,
+.dialog-body h4 {
+    margin: 24px 0 0;
+    font-size: 1.0625rem;
+}
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+/* O espaço automático alinha os botões dos cards da mesma linha */
+.project-open {
+    margin-top: auto;
+}
+.project .stack {
+    margin-bottom: 24px;
+}
+
+/* ==================== JANELA DE DETALHES ==================== */
+.project-dialog {
+    width: min(640px, calc(100% - 32px));
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--field-line);
+    border-radius: var(--round);
+    background: var(--surface);
+    color: var(--text);
+}
+.project-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+.project-dialog[open] {
+    animation: dialog-in 0.25s ease-out;
+}
+@keyframes dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}
+.dialog-header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 12px 12px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+}
+.dialog-header h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+.dialog-close {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.dialog-close:hover {
+    color: var(--accent);
+}
+.dialog-body {
+    padding: 4px 24px 28px;
+}
+.dialog-body p {
+    margin-top: 6px;
+    color: var(--muted);
+}
+
+/* ==================== TERMINAL ==================== */
+.terminal {
+    margin-bottom: 24px; /* Fica embaixo, para ver as células reagindo */
+}
+.terminal::backdrop {
+    background: rgba(0, 0, 0, 0.35);
+}
+.terminal h2,
+.terminal-output,
+.terminal-form input {
+    font-family: ui-monospace, Consolas, monospace;
+}
+.terminal h2 {
+    font-size: 1.0625rem;
+    font-weight: 400;
+}
+.terminal-output {
+    height: min(240px, 35vh);
+    padding: 16px 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+.terminal-output p {
+    white-space: pre-line;
+}
+.terminal-output p + .terminal-command {
+    margin-top: 16px;
+}
+.terminal-command {
+    color: var(--accent);
+}
+.terminal-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px 24px;
+    border-top: 1px solid var(--line);
+}
+.terminal-form input {
+    flex: 1;
+    min-width: 120px;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid var(--field-line);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
 }
 
 /* ==================== CONTATO ==================== */
@@ -367,6 +984,39 @@ a {
     flex-wrap: wrap;
     gap: 12px;
 }
+/* Pontos que passam depois de preparar a mensagem */
+.signal {
+    position: relative;
+    flex: 1;
+    align-self: center;
+    min-width: 120px;
+    height: 10px;
+}
+.signal i {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+}
+.signal.playing {
+    background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+}
+.signal.playing i {
+    animation: signal 1.2s ease-in-out both;
+}
+.signal i:nth-child(2) { animation-delay: 0.12s; }
+.signal i:nth-child(3) { animation-delay: 0.24s; }
+.signal i:nth-child(4) { animation-delay: 0.36s; }
+.signal i:nth-child(5) { animation-delay: 0.48s; }
+@keyframes signal {
+    0% { left: 0; opacity: 0; }
+    15%, 80% { opacity: 1; }
+    100% { left: calc(100% - 10px); opacity: 0; }
+}
 .form-status {
     min-height: 1.6em; /* Reserva a linha, para nada pular quando o aviso aparece */
     color: var(--accent);
@@ -397,9 +1047,8 @@ a {
     padding-bottom: 12px;
 }
 .footer a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+    display: inline-block;
+    padding: 9px 0; /* Área de toque de 44px */
     color: var(--text);
 }
 
@@ -438,6 +1087,419 @@ a {
 }
 .page main .btn {
     margin-top: 36px;
+}
+
+/* ==================== LABORATÓRIO ==================== */
+.lab-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 16px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.lab-list li {
+    position: relative;
+    padding: 20px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition: border-radius 0.3s ease, border-color 0.3s ease;
+}
+.lab-list li:hover {
+    border-color: var(--accent);
+    border-radius: var(--round);
+}
+.lab-list a {
+    font-size: 1.1875rem;
+    font-weight: 700;
+}
+/* O quadro inteiro é clicável */
+.lab-list a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.lab-list p {
+    margin-top: 6px;
+    color: var(--muted);
+}
+/* Portais (js/portais.js): cada experimento é um círculo com uma prévia animada */
+.lab-list.portals {
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 40px 24px;
+}
+.portals li,
+.portals li:hover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: center;
+}
+.portal {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #10151c 55%, #1b2633);
+    box-shadow: 0 0 18px 2px rgba(91, 155, 213, 0.25), inset 0 0 22px rgba(143, 193, 238, 0.25);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.portal canvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+/* A borda de luz que gira */
+.portal::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent, var(--accent), transparent 30%, #5b9bd5, transparent 60%, var(--text), transparent 85%);
+    -webkit-mask: radial-gradient(circle, transparent 68%, #000 70%);
+    mask: radial-gradient(circle, transparent 68%, #000 70%);
+    animation: portal-spin 6s linear infinite;
+}
+@keyframes portal-spin {
+    to { transform: rotate(1turn); }
+}
+.portals li:hover .portal,
+.portals li:focus-within .portal {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px 6px rgba(143, 193, 238, 0.45), inset 0 0 26px rgba(143, 193, 238, 0.4);
+}
+.portals li:hover .portal::before,
+.portals li:focus-within .portal::before {
+    animation-duration: 1.5s;
+}
+.portals a {
+    font-size: 1.125rem;
+}
+.portals p {
+    max-width: 26ch;
+}
+/* Tela que cresce a partir do portal clicado */
+.portal-jump {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: radial-gradient(circle at var(--x) var(--y), #8fc1ee, #2b4a68 25%, var(--bg) 60%);
+    clip-path: circle(0 at var(--x) var(--y));
+    pointer-events: none;
+    visibility: hidden;
+}
+.portal-jump.open {
+    visibility: visible;
+    animation: portal-open 0.55s ease-in forwards;
+}
+@keyframes portal-open {
+    to { clip-path: circle(150% at var(--x) var(--y)); }
+}
+
+.lab-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+}
+.lab-nav a {
+    display: block;
+    padding: 9px 0;
+}
+.lab-nav [aria-current] {
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+}
+.lab {
+    display: grid;
+    gap: 24px;
+    margin-top: 32px;
+}
+@media (min-width: 800px) {
+    .lab {
+        grid-template-columns: minmax(0, 1fr) 272px;
+        grid-template-rows: auto 1fr; /* A sobra de altura vai para o texto, que não sai de perto do quadro */
+    }
+    .lab-controls {
+        grid-row: 1 / span 2;
+        grid-column: 2;
+        align-self: start;
+    }
+}
+.lab canvas {
+    display: block;
+    width: 100%;
+    height: clamp(280px, min(100vw - 48px, 60vh), 560px); /* No celular, quase um quadrado */
+    border: 1px solid var(--line);
+    background: radial-gradient(#333, var(--bg) 75%);
+}
+.lab canvas.clickable {
+    cursor: crosshair;
+    touch-action: manipulation; /* Tocar adiciona; arrastar continua rolando a página */
+}
+.lab-controls {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    padding: 24px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+.lab-controls label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+}
+.lab-controls output {
+    color: var(--accent);
+    font-weight: 400;
+}
+.lab-controls input {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+.lab-controls select {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 6px;
+    padding: 10px 14px;
+    border: 1px solid var(--field-line);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+.page main .lab-controls .btn,
+.page main .lab-controls p {
+    margin: 0;
+}
+.lab-controls p {
+    color: var(--muted);
+}
+/* Descrição do experimento, logo abaixo do quadro */
+.page main .lab-text > :first-child,
+.page main .lab-text > :first-child > :first-child {
+    margin-top: 0;
+}
+.golden-info {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid #8a6a2a;
+}
+.golden-info h2 {
+    color: #ffd97a;
+    font-size: 1.5rem;
+    line-height: 1.3;
+}
+.lab-controls input[type="date"],
+.you-fields input {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 6px;
+    padding: 10px 14px;
+    border: 1px solid var(--field-line);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--text);
+    color-scheme: dark;
+    font: inherit;
+}
+.you-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 200px));
+    align-items: end;
+    gap: 16px;
+    margin-top: 20px;
+}
+.you-fields label {
+    font-weight: 700;
+}
+.you-table {
+    width: 100%;
+    max-width: 560px;
+    margin: 20px 0;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+.you-table th,
+.you-table td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+}
+.you-table th:first-child {
+    padding-left: 0;
+    text-align: left;
+}
+.lab-stage {
+    min-width: 0;
+}
+.piano {
+    position: relative;
+    height: 150px;
+    margin-top: 12px;
+    touch-action: pan-y; /* Escorregar para os lados toca; para cima e para baixo, rola a página */
+    user-select: none;
+    -webkit-user-select: none;
+}
+.key {
+    position: absolute;
+    top: 0;
+    margin: 0;
+    padding: 0 0 8px;
+    border: 1px solid #1f1f1f;
+    border-radius: 0 0 6px 6px;
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+    touch-action: pan-y;
+}
+.key.white {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 100%;
+    background: #eef1f4;
+    color: #3b4650;
+}
+.key.black {
+    z-index: 1;
+    height: 60%;
+    background: #23282e;
+}
+.key.white.pressed {
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+.key.black.pressed {
+    background: #4d8cc7;
+}
+.key:focus-visible {
+    z-index: 2;
+    outline-color: #f2c14e;
+    outline-offset: -3px;
+}
+.bars {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+.bar {
+    position: relative;
+    height: 150px;
+    cursor: ns-resize;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.bar::before,
+.bar::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 28px;
+    left: 0;
+    height: calc(100% - 28px);
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+.bar::after {
+    border: 0;
+    background: var(--accent);
+    transform: scaleY(var(--level, 0));
+    transform-origin: bottom;
+}
+.bar span {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    color: var(--muted);
+    text-align: center;
+}
+.golden-info h3 {
+    margin-top: 40px;
+    font-size: 1.25rem;
+}
+#generation {
+    white-space: pre-line;
+}
+.lab .population {
+    height: 72px;
+    margin-top: 12px;
+    background: var(--bg);
+}
+.golden-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+.golden-figures figure {
+    position: relative;
+    margin: 0;
+}
+.replay {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: rgba(31, 31, 31, 0.8);
+    color: var(--text);
+    opacity: 0.5; /* Discreto, para não tapar o desenho */
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.replay:hover,
+.replay:focus-visible {
+    opacity: 1;
+}
+.lab .golden-figures canvas {
+    height: 300px;
+}
+.golden-figures .wide {
+    grid-column: 1 / -1;
+}
+.golden-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.page main .golden-actions .btn {
+    margin-top: 12px;
+}
+.golden-figures figcaption {
+    margin-top: 12px;
+    color: var(--muted);
+}
+.golden-figures strong {
+    color: var(--text);
+}
+.lab-controls p:empty {
+    display: none;
+}
+.page main .lab-controls .golden[aria-pressed="true"] {
+    border-color: #f2c14e;
+    color: #ffd97a;
+    box-shadow: 0 0 10px 2px rgba(242, 193, 78, 0.4);
 }
 
 /* ==================== SURPRESA ==================== */
@@ -483,10 +1545,20 @@ body.fade-out #transition-canvas {
     }
     .js .animate-on-scroll > *,
     .card,
+    .sky line,
+    .star::before,
+    .timeline > li::after,
+    .timeline summary::after,
     .love-btn {
         transition: none;
     }
-    .card:hover {
-        transform: none;
+    .project-dialog[open] {
+        animation: none;
+    }
+    .portal::before {
+        animation: none;
+    }
+    .signal {
+        display: none;
     }
 }
